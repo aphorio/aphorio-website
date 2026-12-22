@@ -51,9 +51,14 @@
                     };
                 return socket_object;
             },
-            reset=function() {
+            reset = function() {
                 const status = document.getElementsByClassName("demo-status")[0],
-                    a = status.getElementsByTagName("a")[0];
+                    a = (status === undefined || status === null)
+                        ? null
+                        : status.getElementsByTagName("a")[0];
+                if (a === null) {
+                    return;
+                }
                 button.disabled = false;
                 status.style.display = "none";
                 a.setAttribute("href", "#");
