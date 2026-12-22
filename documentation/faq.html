@@ -1,0 +1,281 @@
+
+<!doctype html>
+<html lang="en">
+    <!-- cspell: words  -->
+<head>
+<meta charset="utf-8"/>
+<title>Aphorio - Documentation, FAQ</title>
+<meta content="text/html;charset=UTF-8" http-equiv="Content-Type"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="index, follow" name="robots"/>
+<meta content="#fff" name="theme-color"/>
+<meta content="Global" name="distribution"/>
+<meta content="en" http-equiv="Content-Language"/>
+<meta content="blendTrans(Duration=0)" http-equiv="Page-Enter"/>
+<meta content="blendTrans(Duration=0)" http-equiv="Page-Exit"/>
+<meta content="text/css" http-equiv="content-style-type"/>
+<meta content="application/javascript" http-equiv="content-script-type"/>
+<meta content="#bbbbff" name="msapplication-TileColor"/>
+<link rel="stylesheet" href="/styles.css"/>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgo="/>
+</head>
+<body>
+    <span class="cursor"><span class="vertical"></span><span class="horizontal"></span><span class="ball"></span></span>
+    <header class="title">
+        <h1><a href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Aphorio logo" xmlns:c2pa="http://c2pa.org/manifest"><rect width="200" height="200" rx="44" fill="#333"/><g transform="translate(30.0 50) scale(1.0)"><path d="M34 8H62L56 24H28ZM16 42H52L46 58H10ZM22 76H50L44 92H16Z" fill="#f88"/><path d="M72 4H102L138 50L90 96H60L106 50Z" fill="#ca3"/></g><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplNzFiYjc4OS1lYjBlLTQ1YjctYjQzYS04YWExZDQ3OTM2MGUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaMIravWs8asCzWBK0ymwtooAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo4OWJhZjhjYy1iNWJlLTRkMDgtYTI4NC00OGFmZjFhMzJkMDlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoqMrRebEHMGhmlUSW+zI4cwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg0PsVNn3koUsndUTGbPgNrkpBQaXNh4oIbx4435D7gkekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLuHhmH362NQP7DDucOhgXkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYICRZEKf6X61xPZeMbb7GxBAmQuMPHHVDlGd9vf22+QJxZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQGpZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmU3MWJiNzg5LWViMGUtNDViNy1iNDNhLThhYTFkNDc5MzYwZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmJlNmM0MzYyLWEyOWUtNDgzMy05Y2Q4LWEzZjAxOGE2NmYxNXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDQ+xU2feShSyd1RMZs+A2uSkFBpc2HighvHjjfkPuCR6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg+U8pyphWhcDdnYgaO0FMEOkYKdHw8L4z777NE3vKzGGiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggB3BK1hkU+ytB9ztNAgpD5HhRkcyuGgrDMW4Yua2u7/Z0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFSlIYEUA0GZQjgnKPCANmbb7Q3pF0IQvON/9bWca+5bUmsfQ98DYtO4Fl+PHQn/H5J/0lW9cJIFxbxjbRJ/WKc=</c2pa:manifest></metadata></svg><strong>Aphorio</strong></a> <span>v0.1.0</span></h1>
+        <nav>
+            <ul>
+                <li><a href="/documentation/">Documentation</a></li>
+            </ul>
+        </nav>
+        <span class="clear"></span>
+    </header>
+    <main class="documentation">
+        <nav>
+            <section>
+                <h3>Start Up</h3>
+                <a href="installation.html">Installation</a>
+                <a href="shell.html">Shell Commands</a>
+            </section>
+            <section>
+                <h3>Usage</h3>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="compose.html">Docker Compose</a>
+                <a href="server.html">Web Servers</a>
+            </section>
+            <section>
+                <h3>Developers</h3>
+                <a href="architecture.html">Architecture</a>
+                <a href="contributing.html">Contributing</a>
+                <a href="test-automation.html">Test Automation</a>
+            </section>
+            <section>
+                <h3>Informational</h3>
+                <a href="change-log.html">Change Log</a>
+                <a href="dashboard-services.html">Dashboard Services</a>
+                <a href="dependencies.html">Dependencies</a>
+                <a href="faq.html">FAQ</a>
+                <a href="performance.html">Performance</a>
+                <a href="interface.html">TypeScript Interfaces</a>
+            </section>
+        </nav>
+        <section class="content">
+            <h2>Documentation, FAQ</h2>
+            <p>Please review these items to help troubleshoot common problems.</p>
+            <section>
+                <h3>Table of Contents</h3>
+                <ol>
+                    <li><a href="#Web-Servers">Web Servers</a></li>
+                    <li><a href="#Containers">Containers</a></li>
+                    <li><a href="#Terminal">Terminal</a></li>
+                    <li><a href="#HTTP-Test">HTTP Test</a></li>
+                    <li><a href="#WebSocket Test">WebSocket Test</a></li>
+                    <li><a href="#Other-Sections">Other Sections</a></li>
+                </ol>
+            </section>
+            <section id="Web-Servers">
+                <h3>Web Servers</h3>
+                <section>
+                    <h4>The dashboard fails to connect to the terminal, cannot be refreshed, and eventually crashes.</h4>
+                    <p>
+                        These are the symptoms of a corrupted network buffer in the operating system kernel.
+                        Under these conditions some minor network calls, like an HTTP call to a web page or CSS file will succeed soon after web server launch but everything after fails to connect.
+                        The solution is to reboot the computer.
+                    </p>
+                </section>
+                <section>
+                    <h4>On Windows I can create servers using ports 80 and 443, but it keeps resulting in an error on Linux.</h4>
+                    <p>
+                        Linux, by policy, restricts normal users from running services on ports below 1025.
+                        Circumvent this problem by running this application with elevated privilege, as an OS service, or using the package <a href="https://archlinux.org/packages/core/x86_64/libcap/">libcap</a>.
+                        My preference is to run the application as an OS service using systemd.
+                    </p>
+                </section>
+                <section>
+                    <h4>My web server will not connect on the requested port.</h4>
+                    <p>
+                        The most likely scenario is a port conflict, as in multiple services are competing for access to the same port.
+                        The service that requests access first will win port assignment and the moment it goes down the second to request access will win assignment.
+                        To resolve this scenario every service requesting access to the desired port must be taken offline and then turned back on in order of desired access.
+                    </p>
+                </section>
+                <section>
+                    <h4>I created a redirect_asset rule for an absolute path, but it doesn't work.</h4>
+                    <p>
+                        For security reasons server paths are absolute to the server's asset location on the machine file system and not the root of the file system.
+                        If redirection should occur for assets outside the server's asset tree I recommend creating a symbolic link in the server's asset location.
+                        In Linux this is accomplished with <code>ln -s /desired/path link_name</code> where the first path is where the files actually are and the second is where the link will be in the file system.
+                    </p>
+                </section>
+                <section>
+                    <h4>I am trying to redirect traffic to a vanity domain from one server spawned by this application to another server spawned by this application, but it isn't working.</h4>
+                    <p>
+                        The destination server must have the vanity domain listed in its <em>domain_local</em> list.
+                        For increased security servers will only accept connections to known addresses, which includes IP address and wildcards already supported on local machine interfaces.
+                    </p>
+                </section>
+                <section>
+                    <h4>How can I ensure an end-to-end encrypted tunnel between my users and a proxied destination?</h4>
+                    <p>
+                        First, verify the given server is set to <em>encryption</em> values <strong>both</strong> or <strong>secure</strong>.
+                        If the given server does not have a secure TLS instance running it will not be able to proxy to an encrypted TLS destination.
+                    </p>
+                    <p>
+                        Second, ensure there is a <em>redirect_domain</em> entry for the given server named with a <strong>.secure</strong> suffix, such as my-bank.com.secure as opposed to just my-bank.com.
+                        That tells this application to only proxy via TLS on incoming TLS connections.
+                    </p>
+                </section>
+                <section>
+                    <h4>On a server entry I specified a <em>redirect_domain</em> entry using <strong>.secure</strong> as a naming suffix to create an end-to-end encrypted connection, but it does not work.</h4>
+                    <p>
+                        First, verify the given server is set to <em>encryption</em> values <strong>both</strong> or <strong>secure</strong>.
+                        If the given server does not have a secure TLS instance running it will not be able to proxy to an encrypted TLS destination.
+                    </p>
+                    <p>
+                        Second, verify the destination is working without using a proxy connection by directly going to the destination address and port in a web browser.
+                        If the destination fails via direct request then a proxy connection will also expect to fail.
+                    </p>
+                    <p>
+                        Third, if the destination is failing through direct encrypted access via HTTPS but still works through unencrypted HTTP access you can fall back to partial encryption by deleting the <em>redirect_domain</em> entry with the <strong>.secure</strong> suffix.
+                        Partial encryption still encrypts data between the proxy, your server running from this application, and the users.
+                        Partial encryption will not encrypt data between the proxy and the destination.
+                        Typically partial encryption is good enough for privacy, but should not be trusted with sensitive data like passwords or connections to financial institutions.
+                    </p>
+                </section>
+                <section>
+                    <h4>If this application can connect an HTTPS request to a HTTP server then why can't it connect an HTTP request to a HTTPS server?</h4>
+                    <p>
+                        To connect an HTTPS request to a HTTP server the application looks to see if the first byte of a request is decimal equivalent 22.
+                        That indicates a TLS encrypted transmission, encrypted by a client and sent to a server.
+                        If the given port on the given server is not listening for encrypted messages the transmission will not work, but the message can be piped to a socket on a port listening for incoming TLS messages.
+                        This allows an HTTPS request to connect to a port dedicated for unencrypted traffic and still achieve perfect TLS cryptography, because the HTTP addressed service passes everything forward to an actual HTTPS service with neither end point knowing the difference.
+                    </p>
+                    <p>The way TLS works is by following these steps:</p>
+                    <ol>
+                        <li>TCP socket establishment following the TCP 3-way handshake.  In Node this execute's a server's <em>connection</em> event on a TLS listening service.</li>
+                        <li>The TLS handshake executes, which executes a server's <em>secureConnection</em> event.  The TLS handshake is a negotiation to establish a double encrypted pipe.  A weak outer encrypted pipe is built using PKI cryptography to transfer a one time secret key.  A strong inner encrypted pipe is built using that secret key following a symmetric cryptographic algorithm.</li>
+                        <li>Messages are exchanged according to a given application transmission protocol.</li>
+                    </ol>
+                    <p>
+                        An HTTP request to a HTTPS service will establish step 1 above, but not step 2.
+                        This application makes no attempt to fake or abuse a TLS handshake where there is none, and that likely would not work anyways because the client is not anticipating such.
+                        Without the TLS handshake no messages are transmitted by either end, which means there is nothing to proxy.
+                        In theory the server could reply to the HTTP request with a HTTP 302 or 307 response status pointing to the correct port for TLS service, but this is not recommended as it would entirely invalidate the TLS service.
+                        Since the <em>connection</em> event executes prior to the TLS handshake, the <em>secureConnection</em> event, and thus before message exchange, there is no way for the server to know if the given request is HTTP or HTTPS yet.
+                        As such, this application treats all sockets connecting to TLS services as TLS sockets and allows them to fail naturally due to external circumstances.
+                    </p>
+                </section>
+            </section>
+            <section id="Containers">
+                <h3>Containers</h3>
+                <section>
+                    <h4>None of the Docker commands seem to work, as though they aren't even there. I verified Docker and Docker Compose are installed.</h4>
+                    <p>
+                        Most of the docker commands require elevated privilege to run and otherwise pretend to not exist.
+                        Docker does provide a <a href="https://docs.docker.com/engine/install/linux-postinstall/">guide</a> to run docker commands as a regular user on Linux, but it seems many people (myself included) cannot get this to work.
+                    </p>
+                    <p>
+                        For security reasons I strongly recommend not executing docker commands directly with sudo unless you have no other choice.
+                        Instead I recommend running docker commands via some interface that is already running as a service.
+                        My personal solution is to run this application via systemd on Linux and then run Docker command via the terminal provided by the browser dashboard.
+                    </p>
+                </section>
+                <section>
+                    <h4>I saved a Docker Compose file but it does not list in this application when offline.</h4>
+                    <p>This application reads container information first from <em>docker ps</em> command, which only provides information on running containers.  Secondly, this application reads compose files from directory: <em>&lt;path to this application&gt;/compose</em> to provide a list of offline containers.</p>
+                </section>
+                <section>
+                    <h4>Docker wrote files as user root and now I cannot open them.</h4>
+                    <p>
+                        This happens because by default Docker executes with elevated privilege.
+                        It is <strong>strongly</strong> recommended to specify in each Docker Compose file environmental properties PUID and PGID with values of 1000.
+                        This allows the container to execute as the OS's default user without elevated privilege access.
+                    </p>
+                </section>
+                <section>
+                    <h4>On regular intervals my container appears to flicker between up and down.  Upon further investigation I found the container issues 3 events: <em>exec-create</em>, <em>exec-start</em>, <em>exec-die</em>.</h4>
+                    <p>This is how containers execute health checks. To stop a service from issuing a health check add the following property to the concerned service in the respective Docker Compose file: <code>
+    healthcheck:
+      disable: true
+                    </code></p>
+                </section>
+                <section>
+                    <h4>Docker isn't working after computer restart.</h4>
+                    <p>See if the problem is solved by restarting service <em>containerd</em> first and then service <em>docker</em> second. Then review service logs to determine if service <em>docker</em> started without error.</p>
+                </section>
+                <section>
+                    <h4>Where does Docker store container statistics?</h4>
+                    <p>Most likely a container's statistical data will be in one of following locations.  If docker is managed by System D the first path will be the answer, otherwise it will be the second.</p>
+                    <ul>
+                        <li><code>/sys/fs/cgroup/system.slice/&lt;container_id&gt;</code></li>
+                        <li><code>/sys/fs/cgroup/docker/&lt;container_id&gt;</code></li>
+                    </ul>
+                    <p>If executing Docker on Windows these locations can only be accessed from within the Linux kernel via Windows Subsystem for Linux (WSL2).  Use this Window's command to insert a command into the Linux kernel: <code>wsl -e sh -c "linux command here"</code></p>
+                </section>
+                <section>
+                    <h4>My docker containers server only unencrypted traffic but I use a third party proxy service for DNS and TLS that encrypts all traffic between them and the web server.  How can I get this docker service to work?</h4>
+                    <p>Sending HTTPS traffic to a docker service that does not listen for TLS will time out.  Instead the traffic needs to be proxied from the third party DNS provider to the desired docker service.  This is easily accomplished using a <em>domain_redirect</em> rule on any of the existing web servers.</p>
+                    <p>Such a rule would look like: <code class="inline">"domain_redirect": {"my_domain_name": ["", 3333, "open"]}</code> where the 3333 is the port number of the docker service.  See the Web Servers feature section for more information.</p>
+                </section>
+            </section>
+            <section id="Terminal">
+                <h3>Terminal</h3>
+                <section>
+                    <h4>Why is my preferred choice of shell is not listed in the select list?</h4>
+                    <p>Linux provides a catalogue of all installed shells in the file <em>/etc/shells</em>. Not all shells may add an entry to file upon their installation.</p>
+                    <p>Windows provides no such catalogue. Instead I must guess at the default locations for the most commonly used shells on Windows.</p>
+                    <p>
+                        To add additional options for the select list scroll to the bottom of the <em>/lib/utilities/vars.ts</em> file of this project looking for the vars.terminal property.
+                        Please ensure all entries are absolute file system paths to the local executable for any desired shell application.
+                    </p>
+                </section>
+            </section>
+            <section id="HTTP-Test">
+                <h3>HTTP Test</h3>
+                <section>
+                    <h4>What are the common error states demonstrated by this HTTP Test tool?</h4>
+                    <ul>
+                        <li>Some domains are very slow to return a response and can take up to 10 minutes.</li>
+                        <li>Some domains drop the connection or return an erroneous response. This could be due to a misconfiguration at the server, but is more typically an intentional way for servers to abandon traffic they don't want.</li>
+                        <li>Some domains cause an EPROTO error.  This is a TLS protocol negotiation error.  It occurs because the server is using unsupported TLS 1.1 certificates, an error in this application, or mostly likely due to an error in Node.js. Examples of domains causing this error: <em>prettydiff.com</em>, <em>www.army.mil</em>, <em>www.treasury.gov</em></li>
+                    </ul>
+                </section>
+                <section>
+                    <h4>What is the fastest observed response from a public domain?</h4>
+                    <p>The fastest I have seen consistently is <em>www.microsoft.com</em> which completes a roundtrip in about 0.065 seconds.</p>
+                </section>
+            </section>
+            <section id="WebSocket-Test">
+                <h3>WebSocket Test</h3>
+                <section>
+                    <h4>Why does this not connect if a port number is specified but otherwise connects to the same destination?</h4>
+                    <p>
+                        The most likely answer is encryption mismatch, which is to say you are either attempting an encrypted connection to an insecure service or the opposite.
+                        This will absolutely occur if a port is specified for the destination, but may not occur if the port number is not provided.
+                        That is because the destination will likely direct your socket to the correct service location either by redirection or by implicit default port number.
+                    </p>
+                </section>
+                <section>
+                    <h4>Why is it that some servers impose strange behaviors on WebSocket headers that don't work anywhere else?</h4>
+                    <p>
+                        The conventions specified in RFC 6455 provide the common requirements for interconnection and messaging so that unrelated systems can talk in a commonly agreed upon way.
+                        When inter-connectivity between different unrelated systems is not necessary, such as one application talking to a different instance of the same application, then the application developer can modify the connection and messaging conventions as they wish.
+                    </p>
+                </section>
+            </section>
+            <section id="Other-Sections">
+                <h3>Other Sections</h3>
+                <section>
+                    <h4>Why does the process list only associate processes to the local user account?</h4>
+                    <p>On Windows the application must be run from an administrative shell to see processes associated with additional accounts.</p>
+                </section>
+            </section>
+        </section>
+    </main>
+    <footer>
+        <p><span class="copyright">&copy;2027</span>, Licensed <a href="https://github.com/prettydiff/aphorio/blob/main/LICENSE" target="_blank">AGPLv3</a>, <a href="https://github.com/prettydiff/aphorio/" target="_blank">GitHub</a></p>
+    </footer>
+    <script type="module" src="/script.js"></script>
+    <!--script type="module" data-entity="aphorio.sharefile.systems" src="https://traffic.sharefile.systems/script.js"></script-->
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="0811742a-4856-49f5-bebe-11a2863c4509"></script>
+</body></html>

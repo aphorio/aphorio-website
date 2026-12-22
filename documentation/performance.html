@@ -1,0 +1,724 @@
+
+<!doctype html>
+<html lang="en">
+    <!-- cspell: words  -->
+<head>
+<meta charset="utf-8"/>
+<title>Aphorio - Documentation, Performance</title>
+<meta content="text/html;charset=UTF-8" http-equiv="Content-Type"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="index, follow" name="robots"/>
+<meta content="#fff" name="theme-color"/>
+<meta content="Global" name="distribution"/>
+<meta content="en" http-equiv="Content-Language"/>
+<meta content="blendTrans(Duration=0)" http-equiv="Page-Enter"/>
+<meta content="blendTrans(Duration=0)" http-equiv="Page-Exit"/>
+<meta content="text/css" http-equiv="content-style-type"/>
+<meta content="application/javascript" http-equiv="content-script-type"/>
+<meta content="#bbbbff" name="msapplication-TileColor"/>
+<link rel="stylesheet" href="/styles.css"/>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgo="/>
+</head>
+<body>
+    <span class="cursor"><span class="vertical"></span><span class="horizontal"></span><span class="ball"></span></span>
+    <header class="title">
+        <h1><a href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Aphorio logo" xmlns:c2pa="http://c2pa.org/manifest"><rect width="200" height="200" rx="44" fill="#333"/><g transform="translate(30.0 50) scale(1.0)"><path d="M34 8H62L56 24H28ZM16 42H52L46 58H10ZM22 76H50L44 92H16Z" fill="#f88"/><path d="M72 4H102L138 50L90 96H60L106 50Z" fill="#ca3"/></g><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplNzFiYjc4OS1lYjBlLTQ1YjctYjQzYS04YWExZDQ3OTM2MGUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaMIravWs8asCzWBK0ymwtooAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo4OWJhZjhjYy1iNWJlLTRkMDgtYTI4NC00OGFmZjFhMzJkMDlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoqMrRebEHMGhmlUSW+zI4cwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg0PsVNn3koUsndUTGbPgNrkpBQaXNh4oIbx4435D7gkekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLuHhmH362NQP7DDucOhgXkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYICRZEKf6X61xPZeMbb7GxBAmQuMPHHVDlGd9vf22+QJxZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQGpZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmU3MWJiNzg5LWViMGUtNDViNy1iNDNhLThhYTFkNDc5MzYwZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmJlNmM0MzYyLWEyOWUtNDgzMy05Y2Q4LWEzZjAxOGE2NmYxNXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDQ+xU2feShSyd1RMZs+A2uSkFBpc2HighvHjjfkPuCR6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg+U8pyphWhcDdnYgaO0FMEOkYKdHw8L4z777NE3vKzGGiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggB3BK1hkU+ytB9ztNAgpD5HhRkcyuGgrDMW4Yua2u7/Z0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFSlIYEUA0GZQjgnKPCANmbb7Q3pF0IQvON/9bWca+5bUmsfQ98DYtO4Fl+PHQn/H5J/0lW9cJIFxbxjbRJ/WKc=</c2pa:manifest></metadata></svg><strong>Aphorio</strong></a> <span>v0.1.0</span></h1>
+        <nav>
+            <ul>
+                <li><a href="/documentation/">Documentation</a></li>
+            </ul>
+        </nav>
+        <span class="clear"></span>
+    </header>
+    <main class="documentation">
+        <nav>
+            <section>
+                <h3>Start Up</h3>
+                <a href="installation.html">Installation</a>
+                <a href="shell.html">Shell Commands</a>
+            </section>
+            <section>
+                <h3>Usage</h3>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="compose.html">Docker Compose</a>
+                <a href="server.html">Web Servers</a>
+            </section>
+            <section>
+                <h3>Developers</h3>
+                <a href="architecture.html">Architecture</a>
+                <a href="contributing.html">Contributing</a>
+                <a href="test-automation.html">Test Automation</a>
+            </section>
+            <section>
+                <h3>Informational</h3>
+                <a href="change-log.html">Change Log</a>
+                <a href="dashboard-services.html">Dashboard Services</a>
+                <a href="dependencies.html">Dependencies</a>
+                <a href="faq.html">FAQ</a>
+                <a href="performance.html">Performance</a>
+                <a href="interface.html">TypeScript Interfaces</a>
+            </section>
+        </nav>
+        <section class="content">
+            <h2>Documentation, Performance</h2>
+            <section>
+                <h3>Table of Contents</h3>
+                <ol>
+                    <li><a href="#Highlights">Highlights</a></li>
+                    <li>
+                        <a href="#Summary-of-Findings">Summary of Findings</a>
+                        <ol>
+                            <li><a href="#Observations">Observations</a></li>
+                            <li><a href="#WebSocket-versus-HTTP-Performance-Factors">WebSocket versus HTTP Performance Factors</a></li>
+                        </ol>
+                    </li>
+                    <li><a href="#Measures">Measures</a></li>
+                    <li>
+                        <a href="#Reproduction">Reproduction</a>
+                        <ol>
+                            <li>
+                                <a href="#Terminology">Terminology</a>
+                                <ol>
+                                    <li><a href="#Term-Definitions">Term Definitions</a></li>
+                                    <li><a href="#Model-of-Experiment-List-Organization">Model of Experiment List Organization</a></li>
+                                </ol>
+                            </li>
+                            <li>
+                                <a href="#Methodology">Methodology</a>
+                                <ol>
+                                    <li><a href="#General">General</a></li>
+                                    <li><a href="#WebSocket">WebSocket</a></li>
+                                    <li><a href="#HTTP">HTTP</a></li>
+                                </ol>
+                            </li>
+                            <li><a href="#Instructions">Instructions</a></li>
+                            <li><a href="#Performance-Test-Object-Definition">Performance Test Object Definition</a></li>
+                        </ol>
+                    </li>
+                </ol>
+            </section>
+            <section id="Highlights">
+                <h3>Highlights</h3>
+                <ol>
+                    <li>Aphorio can send almost 2.5 million messages per second, per socket when executed with Node.js.</li>
+                    <li>Aphorio completes small message tests comprising 100 million sent messages without failure or memory fatigue on both supported run time platforms.</li>
+                    <li>
+                        Superior execution performance is frequently observed on the <a href="https://nodejs.org/">Node.js</a> run time as compared to <a href="https://bun.com/">bun</a>, however bun demonstrates extremely consistent memory consumption at much lower volumes.
+                        Please observe the consistency of the memory consumption sizes for each bun test while some of Node.js tests report negative memory consumption.
+                        The negative memory consumption sizes are due to automatic garbage collection in the JavaScript language which occurs in cycles irrespective of the test conditions.
+                    </li>
+                </ol>
+            </section>
+            <section id="Summary-of-Findings">
+                <h3>Summary of Findings</h3>
+                <section>
+                    <h4>Observations</h4>
+                    <ul>
+                        <li>Node.js can occasionally report negative memory consumption at the conclusion of a test. This occurs because this application is written in a <a href="https://en.wikipedia.org/wiki/Garbage_collection_(computer_science)">garbage collected</a> langauge that may reclaim memory during test execution and thereby free more memory than was available before the given test started. Negative memory consumption is not observed with the bun runtime.</li>
+                        <li>Node.js appears to execute faster than bun in tests with small message payloads, sometimes more than 10 times faster for high quantity tests, but bun reports faster execution when the payload is large for both HTTP and WebSockets.</li>
+                        <li>Node.js is far more memory hungry than bun, which can result in errors if the data in queue for transfer exceeds the available memory. Any such errors are intentionally generated by the application to enhance the applications durability. If that safeguard were removed it is possible, though unlikely, this condition could crash the application, as the runtimes and operating systems have mitigations in place for memory overflows.</li>
+                        <li>WebSockets report as several orders of magnitude faster than HTTP.  This is explained by several factors in the following list.  This performance difference is multipled for every network hop and proxy traversed by a given message.</li>
+                    </ul>
+                </section>
+                <section id="WebSocket-versus-HTTP-Performance-Factors">
+                    <h4>WebSocket versus HTTP Performance Factors</h4>
+                    <p>The difference in performance between WebSockets and HTTP observed by this application's performance tests result from some bias imposed by the tests and differences in protocol design.</p>
+                    <ul>
+                        <li>The largest factor is due to multiplexing.  This application currently only supports HTTP 1.1 and HTTP 1.1 has a process for message multiplexing, called <a href="https://en.wikipedia.org/wiki/HTTP_pipelining">pipelining</a>, but its deprecated and discouraged. This means half, of more, of the processing time for HTTP is spenting waiting for the response before sening the next request. WebSockets does not have this limitation, and multiplexing is built into HTTP/2 and HTTP/3.</li>
+                        <li>The second largest factor is that each HTTP message features a variable number of headers in string format that requires a variety of parsing conventions.  WebSockets instead have a universal binary frame header format of 2-14 bytes per data frame. String parsing is slow and that slowness is multiplied by the complexity of associated rules.</li>
+                        <li>The largest point of bias imposed by the application's performance tests is that the HTTP response streams data from the file system.  The WebSocket tests just echo back the sent binary payload. Reading from the file system is a performance bottleneck, but its exceptionally small compared to these other factors.</li>
+                        <li>For every proxy or application layer network hop these performance factors repeat, except for reading from the file system. This processing at each network stage occurs due to addressing the application concerns expressed in HTTP headers of each message, which does not occur for WebSockets. In WebSockets variable application processing concerns occur only once at socket creation and then transmission is as trivial as piping from one socket to another, which is a only single memory operation per data frame.</li>
+                    </ul>
+                </section>
+            </section>
+            <section id="Measures">
+                <h3>Measures</h3>
+<!-- generated measures below this line -->
+<ul>
+<li><strong>Start Time</strong> <span>14 DEC 2026, 19:43:01.711L (01:43:01.711Z)</span></li>
+<li><strong>Runtime</strong> <span>bun 1.4.0</span></li>
+<li><strong>Runtime</strong> <span>node v26.13.0</span></li>
+<li><strong>OS</strong> <span>Windows 11 Home 10.0.26300</span></li>
+<li><strong>Memory</strong> <span>61.5GiB at 4800.00 MT/s, 44.2GiB free</span></li>
+<li><strong>CPU</strong> <span>AMD Ryzen 9 9900X 12-Core Processor at 4392MHz</span></li>
+<li><strong>Execution Time bun</strong> <span>0 days, 04:07:27.823712600</span></li>
+<li><strong>Execution Time node</strong> <span>0 days, 01:46:31.283018700</span></li>
+<li><strong>Execution Time total</strong> <span>0 days, 05:54:00.580041500</span></li>
+</ul>
+<table><thead><tr>
+<th>Bun Time (seconds)</th>
+<th>Bun Memory (bytes)</th>
+<th>Node Time (seconds)</th>
+<th>Node Memory (bytes)</th>
+<th>Test Type</th>
+<th>Message Quantity</th>
+<th>Payload Size (bytes)</th>
+</tr></thead><tbody>
+<tr><th colspan="7">1 of 9, WebSocket, 4 byte message, send only, message segmentation at 16,382 bytes</th></tr>
+<tr>
+    <td>0.00226613</td>
+    <td>302,586 bytes (295.5KiB)</td>
+    <td>0.00195026</td>
+    <td>372,068 bytes (363.3KiB)</td>
+    <td>send only</td>
+    <td>100</td>
+    <td>4</td>
+</tr>
+<tr>
+    <td>0.0060129</td>
+    <td>1,038,525 bytes (1.0MiB)</td>
+    <td>0.00573337</td>
+    <td>1,203,044 bytes (1.1MiB)</td>
+    <td>send only</td>
+    <td>1,000</td>
+    <td>4</td>
+</tr>
+<tr>
+    <td>0.0483086</td>
+    <td>9,087,683 bytes (8.7MiB)</td>
+    <td>0.04457484</td>
+    <td>9,301,275 bytes (8.9MiB)</td>
+    <td>send only</td>
+    <td>10,000</td>
+    <td>4</td>
+</tr>
+<tr>
+    <td>0.32888411</td>
+    <td>17,258,221 bytes (16.4MiB)</td>
+    <td>0.14018976</td>
+    <td>24,299,938 bytes (23.2MiB)</td>
+    <td>send only</td>
+    <td>100,000</td>
+    <td>4</td>
+</tr>
+<tr>
+    <td>3.08383154</td>
+    <td>30,320,234 bytes (28.9MiB)</td>
+    <td>0.40168147</td>
+    <td>103,217,712 bytes (98.4MiB)</td>
+    <td>send only</td>
+    <td>1,000,000</td>
+    <td>4</td>
+</tr>
+<tr>
+    <td>30.6644303</td>
+    <td>38,512,302 bytes (36.7MiB)</td>
+    <td>2.81811606</td>
+    <td class="negative">-95,087,441 bytes (-90.7MiB)<sup><a href="#error-1">1</a></sup></td>
+    <td>send only</td>
+    <td>10,000,000</td>
+    <td>4</td>
+</tr>
+<tr>
+    <td>303.72172309</td>
+    <td>31,042,531 bytes (29.6MiB)</td>
+    <td>26.50284732</td>
+    <td class="negative">-1,441,658 bytes (-1.4MiB)</td>
+    <td>send only</td>
+    <td>100,000,000</td>
+    <td>4</td>
+</tr>
+<tr><th colspan="7">2 of 9, WebSocket, 4 byte message, roundtrip, message segmentation at 16,382 bytes</th></tr>
+<tr>
+    <td>0.00254125</td>
+    <td>273,667 bytes (267.3KiB)</td>
+    <td>0.00203012</td>
+    <td>699,104 bytes (682.7KiB)</td>
+    <td>roundtrip</td>
+    <td>100</td>
+    <td>4</td>
+</tr>
+<tr>
+    <td>0.01020672</td>
+    <td>1,846,979 bytes (1.8MiB)</td>
+    <td>0.00929605</td>
+    <td>3,095,366 bytes (3.0MiB)</td>
+    <td>roundtrip</td>
+    <td>1,000</td>
+    <td>4</td>
+</tr>
+<tr>
+    <td>0.0992403</td>
+    <td>14,525,294 bytes (13.8MiB)</td>
+    <td>0.09057733</td>
+    <td class="negative">-589,102 bytes (-0.6MiB)</td>
+    <td>roundtrip</td>
+    <td>10,000</td>
+    <td>4</td>
+</tr>
+<tr>
+    <td>0.67639404</td>
+    <td>31,497,971 bytes (30.0MiB)</td>
+    <td>0.29194148</td>
+    <td>6,622,095 bytes (6.3MiB)</td>
+    <td>roundtrip</td>
+    <td>100,000</td>
+    <td>4</td>
+</tr>
+<tr>
+    <td>6.43390062</td>
+    <td>45,919,964 bytes (43.8MiB)</td>
+    <td>1.02727269</td>
+    <td>78,941,766 bytes (75.3MiB)</td>
+    <td>roundtrip</td>
+    <td>1,000,000</td>
+    <td>4</td>
+</tr>
+<tr>
+    <td>63.90831806</td>
+    <td>77,531,000 bytes (73.9MiB)</td>
+    <td>8.10854103</td>
+    <td class="negative">-67,758,968 bytes (-64.6MiB)</td>
+    <td>roundtrip</td>
+    <td>10,000,000</td>
+    <td>4</td>
+</tr>
+<tr>
+    <td>641.40376746</td>
+    <td>78,422,070 bytes (74.8MiB)</td>
+    <td>79.11448357</td>
+    <td>11,296,716 bytes (10.8MiB)</td>
+    <td>roundtrip</td>
+    <td>100,000,000</td>
+    <td>4</td>
+</tr>
+<tr><th colspan="7">3 of 9, WebSocket, 4,096 byte message, send only, message segmentation at 16,382 bytes</th></tr>
+<tr>
+    <td>0.00242842</td>
+    <td>1,513,542 bytes (1.4MiB)</td>
+    <td>0.00160785</td>
+    <td>168,875 bytes (164.9KiB)</td>
+    <td>send only</td>
+    <td>100</td>
+    <td>4,096</td>
+</tr>
+<tr>
+    <td>0.00850599</td>
+    <td>14,895,446 bytes (14.2MiB)</td>
+    <td>0.00672929</td>
+    <td>6,071,601 bytes (5.8MiB)</td>
+    <td>send only</td>
+    <td>1,000</td>
+    <td>4,096</td>
+</tr>
+<tr>
+    <td>0.05743201</td>
+    <td>56,582,809 bytes (54.0MiB)</td>
+    <td>0.06256614</td>
+    <td>47,688,989 bytes (45.5MiB)</td>
+    <td>send only</td>
+    <td>10,000</td>
+    <td>4,096</td>
+</tr>
+<tr>
+    <td>0.4802663</td>
+    <td>72,494,937 bytes (69.1MiB)</td>
+    <td>0.57624173</td>
+    <td>47,679,954 bytes (45.5MiB)</td>
+    <td>send only</td>
+    <td>100,000</td>
+    <td>4,096</td>
+</tr>
+<tr>
+    <td>4.58107976</td>
+    <td>64,722,906 bytes (61.7MiB)</td>
+    <td>8.11009238</td>
+    <td>126,160,013 bytes (120.3MiB)</td>
+    <td>send only</td>
+    <td>1,000,000</td>
+    <td>4,096</td>
+</tr>
+<tr>
+    <td>45.59397591</td>
+    <td>64,249,993 bytes (61.3MiB)</td>
+    <td>45.56639783</td>
+    <td>8,085,294 bytes (7.7MiB)</td>
+    <td>send only</td>
+    <td>10,000,000</td>
+    <td>4,096</td>
+</tr>
+<tr><th colspan="7">4 of 9, WebSocket, 16,384 byte message, send only, message segmentation at 16,382 bytes</th></tr>
+<tr>
+    <td>0.00322963</td>
+    <td>5,739,386 bytes (5.5MiB)</td>
+    <td>0.00317406</td>
+    <td class="negative">-1,574,879 bytes (-1.5MiB)</td>
+    <td>send only</td>
+    <td>100</td>
+    <td>16,384</td>
+</tr>
+<tr>
+    <td>0.01810624</td>
+    <td>64,169,948 bytes (61.2MiB)</td>
+    <td>0.02000903</td>
+    <td>8,027,765 bytes (7.7MiB)</td>
+    <td>send only</td>
+    <td>1,000</td>
+    <td>16,384</td>
+</tr>
+<tr>
+    <td>0.15076172</td>
+    <td>94,211,451 bytes (89.8MiB)</td>
+    <td>0.23626813</td>
+    <td class="negative">-3,330,651 bytes (-3.2MiB)</td>
+    <td>send only</td>
+    <td>10,000</td>
+    <td>16,384</td>
+</tr>
+<tr>
+    <td>1.3315408</td>
+    <td>85,662,693 bytes (81.7MiB)</td>
+    <td>3.19830408</td>
+    <td>62,807,282 bytes (59.9MiB)</td>
+    <td>send only</td>
+    <td>100,000</td>
+    <td>16,384</td>
+</tr>
+<tr>
+    <td>13.00659057</td>
+    <td>91,830,390 bytes (87.6MiB)</td>
+    <td>56.4914222</td>
+    <td>132,755,513 bytes (126.6MiB)</td>
+    <td>send only</td>
+    <td>1,000,000</td>
+    <td>16,384</td>
+</tr>
+<tr>
+    <td>129.74441924</td>
+    <td>110,078,160 bytes (105.0MiB)</td>
+    <td>222.32760552</td>
+    <td>18,099,723 bytes (17.3MiB)</td>
+    <td>send only</td>
+    <td>10,000,000</td>
+    <td>16,384</td>
+</tr>
+<tr><th colspan="7">5 of 9, WebSocket, 1,048,576 byte message, send only, message segmentation at 16,382 bytes</th></tr>
+<tr>
+    <td>0.06288326</td>
+    <td>71,444,777 bytes (68.1MiB)</td>
+    <td>0.11071022</td>
+    <td>31,188,409 bytes (29.7MiB)</td>
+    <td>send only</td>
+    <td>100</td>
+    <td>1,048,576</td>
+</tr>
+<tr>
+    <td>0.56619281</td>
+    <td>108,098,378 bytes (103.1MiB)</td>
+    <td>1.08274784</td>
+    <td>64,217,954 bytes (61.2MiB)</td>
+    <td>send only</td>
+    <td>1,000</td>
+    <td>1,048,576</td>
+</tr>
+<tr>
+    <td>5.44742643</td>
+    <td>97,231,545 bytes (92.7MiB)</td>
+    <td>11.5054454</td>
+    <td>127,932,623 bytes (122.0MiB)</td>
+    <td>send only</td>
+    <td>10,000</td>
+    <td>1,048,576</td>
+</tr>
+<tr>
+    <td>54.39693321</td>
+    <td>99,260,522 bytes (94.7MiB)</td>
+    <td class="error">Error <sup><a href="#error-2">2</a></sup></td>
+    <td class="error">Error</td>
+    <td>send only</td>
+    <td>100,000</td>
+    <td>1,048,576</td>
+</tr>
+<tr><th colspan="7">6 of 9, WebSocket, 1,048,576 byte message, send only, message segmentation at 1,000,000 bytes</th></tr>
+<tr>
+    <td>0.05556436</td>
+    <td>88,097,790 bytes (84.0MiB)</td>
+    <td>0.37383623</td>
+    <td class="negative">-9,453,162,455 bytes (-8.8GiB)</td>
+    <td>send only</td>
+    <td>100</td>
+    <td>1,048,576</td>
+</tr>
+<tr>
+    <td>0.47059065</td>
+    <td>103,216,076 bytes (98.4MiB)</td>
+    <td>0.95983545</td>
+    <td>47,881,733 bytes (45.7MiB)</td>
+    <td>send only</td>
+    <td>1,000</td>
+    <td>1,048,576</td>
+</tr>
+<tr>
+    <td>4.50575674</td>
+    <td>83,357,084 bytes (79.5MiB)</td>
+    <td>8.91942109</td>
+    <td>97,091,743 bytes (92.6MiB)</td>
+    <td>send only</td>
+    <td>10,000</td>
+    <td>1,048,576</td>
+</tr>
+<tr>
+    <td>45.45646828</td>
+    <td>110,087,107 bytes (105.0MiB)</td>
+    <td class="error">Error <sup><a href="#error-3">3</a></sup></td>
+    <td class="error">Error</td>
+    <td>send only</td>
+    <td>100,000</td>
+    <td>1,048,576</td>
+</tr>
+<tr><th colspan="7">7 of 9, HTTP, 498 byte request message size</th></tr>
+<tr>
+    <td>0.05320823</td>
+    <td>15,033,256 bytes (14.3MiB)</td>
+    <td>0.05407236</td>
+    <td class="negative">-4,955,344,239 bytes (-4.6GiB)</td>
+    <td>roundtrip</td>
+    <td>100</td>
+    <td>498</td>
+</tr>
+<tr>
+    <td>1.12661688</td>
+    <td>74,970,802 bytes (71.5MiB)</td>
+    <td>1.06765691</td>
+    <td>2,210,389 bytes (2.1MiB)</td>
+    <td>roundtrip</td>
+    <td>2,500</td>
+    <td>498</td>
+</tr>
+<tr>
+    <td>4.22217126</td>
+    <td>48,065,137 bytes (45.8MiB)</td>
+    <td>4.25546319</td>
+    <td>36,337,090 bytes (34.6MiB)</td>
+    <td>roundtrip</td>
+    <td>10,000</td>
+    <td>498</td>
+</tr>
+<tr><th colspan="7">8 of 9, HTTP, 14,522 byte request message size</th></tr>
+<tr>
+    <td>0.04872469</td>
+    <td>24,187,448 bytes (23.1MiB)</td>
+    <td>0.05208352</td>
+    <td>4,571,122 bytes (4.3MiB)</td>
+    <td>roundtrip</td>
+    <td>100</td>
+    <td>14,522</td>
+</tr>
+<tr>
+    <td>1.16293256</td>
+    <td>82,429,240 bytes (78.6MiB)</td>
+    <td>1.2790092</td>
+    <td>29,933,533 bytes (28.5MiB)</td>
+    <td>roundtrip</td>
+    <td>2,500</td>
+    <td>14,522</td>
+</tr>
+<tr>
+    <td>4.31068417</td>
+    <td>89,299,409 bytes (85.2MiB)</td>
+    <td>4.65306652</td>
+    <td>15,881,764 bytes (15.1MiB)</td>
+    <td>roundtrip</td>
+    <td>10,000</td>
+    <td>14,522</td>
+</tr>
+<tr><th colspan="7">9 of 9, HTTP, 1,049,076 byte request message size</th></tr>
+<tr>
+    <td>0.13746347</td>
+    <td>133,650,193 bytes (127.5MiB)</td>
+    <td>0.38074242</td>
+    <td>51,905,698 bytes (49.5MiB)</td>
+    <td>roundtrip</td>
+    <td>100</td>
+    <td>1,049,076</td>
+</tr>
+<tr>
+    <td>3.17174518</td>
+    <td>135,838,837 bytes (129.5MiB)</td>
+    <td>9.40629362</td>
+    <td>75,989,480 bytes (72.5MiB)</td>
+    <td>roundtrip</td>
+    <td>2,500</td>
+    <td>1,049,076</td>
+</tr>
+<tr>
+    <td>12.16484362</td>
+    <td>144,089,475 bytes (137.4MiB)</td>
+    <td>37.5314662</td>
+    <td>76,822,275 bytes (73.3MiB)</td>
+    <td>roundtrip</td>
+    <td>10,000</td>
+    <td>1,049,076</td>
+</tr>
+</tbody></table>
+<h4>Errors</h4><ul>
+    <li id="error-1">1. Node.js can occasionally report negative memory consumption at the conclusion of a test due to language garbage collection of memory.</li>
+    <li id="error-2">2. Data queued for transfer (46,646,407,458 bytes) exceeds the maximum authorized memory space: 46,646,394,880 bytes.</li>
+    <li id="error-3">3. Data queued for transfer (49,530,100,070 bytes) exceeds the maximum authorized memory space: 49,529,102,336 bytes.</li>
+</ul>
+<!-- generated measures above this line -->
+            </section>
+            <section id="Reproduction">
+                <h3>Reproduction</h3>
+                <section id="Terminology">
+                    <h4>Terminology</h4>
+                    <section id="Term-Definitions">
+                        <h5>Term Definitions</h5>
+                        <p>This section describes terms frequently used to describe data components and methodology for producing the tabular data.</p>
+                        <dl>
+                            <dt>Experiment</dt>
+                            <dd>The term <em>experiment</em> is used to reflect the entire execution of this performance script, which comprises all trial groups.</dd>
+                            <dt>Runtime</dt>
+                            <dd>The underlying execution plane. The Aphorio application does not contain a compiler or language interpreter and instead relies upon a lower-level supporting application for these.</dd>
+                            <dt>Test</dt>
+                            <dd>A test describes a single execution instance that produces data.</dd>
+                            <dt>Test Object</dt>
+                            <dd>For this documentation test object refers to the input criteria, as defined by interface services_test_performance_input specified further down, that determines what the tests will execute.</dd>
+                            <dt>Trial</dt>
+                            <dd>A trial is a group of tests by which averaged data is presented as a line in the tabular result data.</dd>
+                            <dt>Trial Group</dt>
+                            <dd>A trial group is a collection of trials.  Trials in a trial group are defined by nearly identical input, test objects.</dd>
+                        </dl>
+                    </section>
+                    <section id="Model-of-Experiment-List-Organization">
+                        <h5>Model of Experiment List Organization</h5>
+                        <ol>
+                            <li><strong>Experiment</strong> - <span>Experiment is the total set of things to test and directly comprises trial groups.</span></li>
+                            <li><strong>Trial Group</strong> - <span>A group of similar test trials.</span></li>
+                            <li><strong>Trial</strong> - <span>The specified conditions to test. Each trial results in a line of results in the tabular data.</span></li>
+                            <li><strong>Test</strong> - <span>Tests represent a single point of execution. Tests are not specified. Only the number of tests to execute is specified as the test_quantity property of a test object.</span></li>
+                        </ol>
+                        <section class="performance-model">
+                            <p>Experiment</p>
+                            <section>
+                                <p>Trial Group</p>
+                                <section>
+                                    <p>Trial</p>
+                                    <section>
+                                        <p>Test</p>
+                                    </section>
+                                    <section>
+                                        <p>Test</p>
+                                    </section>
+                                    <section>
+                                        <p>Test</p>
+                                    </section>
+                                </section>
+                            </section>
+                            <section>
+                                <p>Trial Group</p>
+                                <section>
+                                    <p>Trial</p>
+                                    <section>
+                                        <p>Test</p>
+                                    </section>
+                                    <section>
+                                        <p>Test</p>
+                                    </section>
+                                    <section>
+                                        <p>Test</p>
+                                    </section>
+                                </section>
+                                <section>
+                                    <p>Trial</p>
+                                    <section>
+                                        <p>Test</p>
+                                    </section>
+                                    <section>
+                                        <p>Test</p>
+                                    </section>
+                                    <section>
+                                        <p>Test</p>
+                                    </section>
+                                </section>
+                            </section>
+                        </section>
+                    </section>
+                </section>
+                <section id="Methodology">
+                    <h4>Methodology</h4>
+                    <section id="General">
+                        <h5>General</h5>
+                        <ul>
+                            <li>The measurements were computed using a script available at: <a href="https://github.com/prettydiff/aphorio/blob/main/lib/test/performance.ts">https://github.com/prettydiff/aphorio/blob/main/lib/test/performance.ts</a>.</li>
+                            <li>Each presented result, trial, is the average of 10 tests.</li>
+                            <li>A single socket was used for each test with measures accounting for socket creation and socket destruction.</li>
+                            <li>The network sockets used in these measures connected to and from a server with a loopback IP address so as to measure the application and not network hops beyond the control of a local application.</li>
+                            <li>A 2 or 5 second delay is imposed between each test as necessage to purge memory artifacts and not bias the results.</li>
+                        </ul>
+                    </section>
+                    <section id="WebSocket">
+                        <h5>WebSocket</h5>
+                        <ul>
+                            <li>WebSocket messages are sent as rapidly as memory conditions allow. The preference is to send all messages synchronously from a loop, which is fine with the bun runtime, but on the given tested computer with the Node.js runtime messages had to be sent in batches for tests comprising more than 10,600,000 messages.</li>
+                            <li>WebSocket send only tests are counted by quantity of calling the application's send library in combination with a callback on network buffer drain.</li>
+                            <li>WebSocket roundtrip tests are counted by quantity of inbound messages containing a response message payload identical to sent message payload.</li>
+                        </ul>
+                    </section>
+                    <section id="HTTP">
+                        <h5>HTTP</h5>
+                        <ul>
+                            <li>HTTP tests are always roundtrip tests, because HTTP expects a message roundtrip comprising a request followed by a response.</li>
+                            <li>HTTP tests are counted by counting the number received complete responses.</li>
+                            <li>Each HTTP response message comprises file information read from a file in the application project stored on the local file system.</li>
+                            <li>Successive HTTP messages were only sent after receipt of a HTTP response.</li>
+                        </ul>
+                    </section>
+                </section>
+                <section id="Instructions">
+                    <h4>Instructions</h4>
+                    <ul>
+                        <li>In a shell execute either <em>npm run test-performance-node</em> or <em>npm run test-performance-bun</em> from the application's directory to execute this test suite on your own hardware.</li>
+                        <li>The list of test cases are found in the project's <a href="https://github.com/prettydiff/aphorio/tree/main/lib/test/performance/list_performance.ts">https://github.com/prettydiff/aphorio/tree/main/lib/test/performance/list_performance.ts</a> file.  Customize the test list as necessary for your needs.</li>
+                        <li>The performance script writes status messaging to the shell's stdout at the completion of each trial. At the completion of the experiment HTML output, exactly like the tabular data, is written to a file at project location <em>/lib/test-dashboard/performance.html</em>.</li>
+                    </ul>
+                </section>
+                <section id="Performance-Test-Object-Definition">
+                    <h4>Performance Test Object Definition</h4>
+                    <p>The performance test objects are defined by the following TypeScript interface:</p>
+                    <code>
+interface services_test_performance_input {
+    body: string;
+    encryption: boolean;
+    frame_body_size: number;
+    location: string;
+    measure: "roundtrip" | "send";
+    port: number;
+    quantity_tests: number;
+    quantity_transmit: number;
+    type: "http" | "websocket";
+}
+                    </code>
+                    <dl>
+                        <dt>body</dt>
+                        <dd>The payload body to send.</dd>
+                        <dt>encryption</dt>
+                        <dd>Whether to an encrypted TLS socket or a regular unencrypted socket.</dd>
+                        <dt>frame_body_size</dt>
+                        <dd>This value determines the maximum WebSocket frame body size and is ignored for HTTP type tests. If the given body property value is larger than this size the payload body will be sliced into continuation frames.</dd>
+                        <dt>location</dt>
+                        <dd>The server address, which can be an IP address or a domain name.</dd>
+                        <dt>measure</dt>
+                        <dd>Determines whether to measure a round trip of send and receive or just a send only operation. For HTTP type tests this property is ignored as all tests are "roundtrip". On WebSocket "send" tests no response message will be sent.</dd>
+                        <dt>port</dt>
+                        <dd>The port number of the server to connect to. Ensure the port number value matches the encryption state of the server listening on such port so that TLS socket connections are sent to a TLS port.</dd>
+                        <dt>quantity_tests</dt>
+                        <dd>The number of tests to run in a given trial.</dd>
+                        <dt>quantity_transmit</dt>
+                        <dd>The number of messages to transmit in a given test.</dd>
+                        <dt>type</dt>
+                        <dd>Determines whether HTTP or WebSocket messages are sent.  In the case of WebSockets the frame headers will be dynamically created as a basic function of the application. In the case of HTTP a static HTTP header string is created in the performance utility code and the "body" property of this test object only represents a request payload.</dd>
+                    </dl>
+                    <p>If a given trial feels like it could be taking too long to execute I provied a line of code to help.  Look near the bottom of file <a href="https://github.com/prettydiff/aphorio/tree/main/lib/utilities/performance.ts">https://github.com/prettydiff/aphorio/tree/main/lib/utilities/performance.ts</a> and there is a commented console.log statement. Uncomment that line and run the experiment again to see test specific details written to the console immediately prior to each test.</p>
+                    <p>By default the experiment only executes a single runtime. To execute the experiment for both Node.js and bun with a consolidated report provide the command argument <em>primary</em>, for example: <em>npm run test-performance-node primary</em>.</p>
+                </section>
+            </section>
+        </section>
+    </main>
+    <footer>
+        <p><span class="copyright">&copy;2027</span>, Licensed <a href="https://github.com/prettydiff/aphorio/blob/main/LICENSE" target="_blank">AGPLv3</a>, <a href="https://github.com/prettydiff/aphorio/" target="_blank">GitHub</a></p>
+    </footer>
+    <script type="module" src="/script.js"></script>
+    <!--script type="module" data-entity="aphorio.sharefile.systems" src="https://traffic.sharefile.systems/script.js"></script-->
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="0811742a-4856-49f5-bebe-11a2863c4509"></script>
+</body></html>
