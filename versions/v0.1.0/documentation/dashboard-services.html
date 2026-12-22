@@ -1,0 +1,2049 @@
+
+<!doctype html>
+<html lang="en">
+    <!-- cspell: words  -->
+<head>
+<meta charset="utf-8"/>
+<title>Aphorio - Documentation, Dashboard Services</title>
+<meta content="text/html;charset=UTF-8" http-equiv="Content-Type"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="index, follow" name="robots"/>
+<meta content="#fff" name="theme-color"/>
+<meta content="Global" name="distribution"/>
+<meta content="en" http-equiv="Content-Language"/>
+<meta content="blendTrans(Duration=0)" http-equiv="Page-Enter"/>
+<meta content="blendTrans(Duration=0)" http-equiv="Page-Exit"/>
+<meta content="text/css" http-equiv="content-style-type"/>
+<meta content="application/javascript" http-equiv="content-script-type"/>
+<meta content="#bbbbff" name="msapplication-TileColor"/>
+<link rel="stylesheet" href="/styles.css"/>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgo="/>
+</head>
+<body>
+    <span class="cursor"><span class="vertical"></span><span class="horizontal"></span><span class="ball"></span></span>
+    <header class="title">
+        <h1><a href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Aphorio logo" xmlns:c2pa="http://c2pa.org/manifest"><rect width="200" height="200" rx="44" fill="#333"/><g transform="translate(30.0 50) scale(1.0)"><path d="M34 8H62L56 24H28ZM16 42H52L46 58H10ZM22 76H50L44 92H16Z" fill="#f88"/><path d="M72 4H102L138 50L90 96H60L106 50Z" fill="#ca3"/></g><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplNzFiYjc4OS1lYjBlLTQ1YjctYjQzYS04YWExZDQ3OTM2MGUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaMIravWs8asCzWBK0ymwtooAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo4OWJhZjhjYy1iNWJlLTRkMDgtYTI4NC00OGFmZjFhMzJkMDlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoqMrRebEHMGhmlUSW+zI4cwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg0PsVNn3koUsndUTGbPgNrkpBQaXNh4oIbx4435D7gkekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLuHhmH362NQP7DDucOhgXkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYICRZEKf6X61xPZeMbb7GxBAmQuMPHHVDlGd9vf22+QJxZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQGpZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmU3MWJiNzg5LWViMGUtNDViNy1iNDNhLThhYTFkNDc5MzYwZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmJlNmM0MzYyLWEyOWUtNDgzMy05Y2Q4LWEzZjAxOGE2NmYxNXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDQ+xU2feShSyd1RMZs+A2uSkFBpc2HighvHjjfkPuCR6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg+U8pyphWhcDdnYgaO0FMEOkYKdHw8L4z777NE3vKzGGiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggB3BK1hkU+ytB9ztNAgpD5HhRkcyuGgrDMW4Yua2u7/Z0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFSlIYEUA0GZQjgnKPCANmbb7Q3pF0IQvON/9bWca+5bUmsfQ98DYtO4Fl+PHQn/H5J/0lW9cJIFxbxjbRJ/WKc=</c2pa:manifest></metadata></svg><strong>Aphorio</strong></a> <span>v0.1.0</span></h1>
+        <nav>
+            <ul>
+                <li><a href="/documentation/">Documentation</a></li>
+            </ul>
+        </nav>
+        <span class="clear"></span>
+    </header>
+    <main class="documentation">
+        <nav>
+            <section>
+                <h3>Start Up</h3>
+                <a href="installation.html">Installation</a>
+                <a href="shell.html">Shell Commands</a>
+            </section>
+            <section>
+                <h3>Usage</h3>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="compose.html">Docker Compose</a>
+                <a href="server.html">Web Servers</a>
+            </section>
+            <section>
+                <h3>Developers</h3>
+                <a href="architecture.html">Architecture</a>
+                <a href="contributing.html">Contributing</a>
+                <a href="test-automation.html">Test Automation</a>
+            </section>
+            <section>
+                <h3>Informational</h3>
+                <a href="change-log.html">Change Log</a>
+                <a href="dashboard-services.html">Dashboard Services</a>
+                <a href="dependencies.html">Dependencies</a>
+                <a href="faq.html">FAQ</a>
+                <a href="performance.html">Performance</a>
+                <a href="interface.html">TypeScript Interfaces</a>
+            </section>
+        </nav>
+        <section class="content">
+            <h2>Documentation, Dashboard Services</h2>
+            <p>The content on this page provides documentation for all service definitions in use on Aphorio's dashboard, as well a brief description and supporting interfaces. All following content is dynamically generated from the TypeScript definition files.</p>
+
+<section>
+<h3>Table of Contents</h3>
+<ol>
+<li><a href="#services_compose">services_compose</a></li>
+<li><a href="#services_compose_container">services_compose_container</a></li>
+<li><a href="#services_compose_out">services_compose_out</a></li>
+<li><a href="#services_compose_variables">services_compose_variables</a></li>
+<li><a href="#services_dashboard_open">services_dashboard_open</a></li>
+<li><a href="#services_demo">services_demo</a></li>
+<li><a href="#services_dns_input">services_dns_input</a></li>
+<li><a href="#services_dns_output">services_dns_output</a></li>
+<li><a href="#services_dns_reverse">services_dns_reverse</a></li>
+<li><a href="#services_file_system">services_file_system</a></li>
+<li><a href="#services_hash">services_hash</a></li>
+<li><a href="#services_log">services_log</a></li>
+<li><a href="#services_message_inspection">services_message_inspection</a></li>
+<li><a href="#services_notes">services_notes</a></li>
+<li><a href="#services_os_all">services_os_all</a></li>
+<li><a href="#services_os_devs">services_os_devs</a></li>
+<li><a href="#services_os_disk">services_os_disk</a></li>
+<li><a href="#services_os_intr">services_os_intr</a></li>
+<li><a href="#services_os_main">services_os_main</a></li>
+<li><a href="#services_os_proc">services_os_proc</a></li>
+<li><a href="#services_os_serv">services_os_serv</a></li>
+<li><a href="#services_os_sock">services_os_sock</a></li>
+<li><a href="#services_os_user">services_os_user</a></li>
+<li><a href="#services_ports_application">services_ports_application</a></li>
+<li><a href="#services_server_action">services_server_action</a></li>
+<li><a href="#services_server_update">services_server_update</a></li>
+<li><a href="#services_socket_application">services_socket_application</a></li>
+<li><a href="#services_statistics_change">services_statistics_change</a></li>
+<li><a href="#services_statistics_data">services_statistics_data</a></li>
+<li><a href="#services_status_clock">services_status_clock</a></li>
+<li><a href="#services_status_clock_demo">services_status_clock_demo</a></li>
+<li><a href="#services_terminal_resize">services_terminal_resize</a></li>
+<li><a href="#services_test_browser">services_test_browser</a></li>
+<li><a href="#services_test_http">services_test_http</a></li>
+<li><a href="#services_test_performance_input">services_test_performance_input</a></li>
+<li><a href="#services_test_performance_output">services_test_performance_output</a></li>
+<li><a href="#services_udp_socket">services_udp_socket</a></li>
+<li><a href="#services_udp_status">services_udp_status</a></li>
+<li><a href="#services_websocket_handshake">services_websocket_handshake</a></li>
+<li><a href="#services_websocket_message">services_websocket_message</a></li>
+<li><a href="#services_websocket_status">services_websocket_status</a></li>
+</ol>
+</section>
+<section id="services_compose">
+<h3>services_compose</h3>
+<p>Docker compose objects and their corresponding status</p>
+<p><code>interface services_compose {
+    containers: store_compose;
+    status: string;
+    time: number;
+    variables: store_string;
+}</code></p>
+<section>
+<h4>Type Dependencies</h4>
+<p><strong>store_string</strong> - <em>\lib\typescript\store.d.ts</em><code>interface store_string {
+    [key:string]: string;
+}</code></p>
+<p><strong>store_compose</strong> - <em>\lib\typescript\store.d.ts</em><code>interface store_compose {
+    [key:string]: core_compose_container;
+}</code></p>
+<p><strong>core_compose_container</strong> - <em>\lib\typescript\core.d.ts</em><code>interface core_compose_container {
+    compose: string;
+    created: number;
+    description: string;
+    id: string;
+    image: string;
+    license: string;
+    location: string;
+    name: string;
+    ports: type_docker_ports;
+    state: type_docker_state;
+    status: string;
+    version: string;
+}</code></p>
+<p><strong>type_docker_state</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_docker_state = "created" | "dead" | "exited" | "paused" | "removing" | "restarting" | "running";</code></p>
+<p><strong>type_docker_ports</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_docker_ports = [number, "tcp"|"udp"][];</code></p>
+</section>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_compose</strong> referenced in <em>5</em> files.</p>
+<ul>
+<li>\lib\dashboard\message.ts</li>
+<li>\lib\dashboard\sections\compose_containers.ts</li>
+<li>\lib\test\dashboard\list_local_browser_services-app.ts</li>
+<li>\lib\services\docker.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_compose_container">
+<h3>services_compose_container</h3>
+<p>Changes from the user for docker compose objects</p>
+<p><code>interface services_compose_container {
+    action: type_server_action;
+    compose: string;
+    id: string;
+    location: string;
+}</code></p>
+<section>
+<h4>Type Dependencies</h4>
+<p><strong>type_server_action</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_server_action = type_server_action_halt | "activate" | "add" | "update";</code></p>
+<p><strong>type_server_action_halt</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_server_action_halt = "deactivate" | "destroy" | "modify";</code></p>
+</section>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_compose_container</strong> referenced in <em>5</em> files.</p>
+<ul>
+<li>\lib\dashboard\sections\compose_containers.ts</li>
+<li>\lib\test\dashboard\list_local_browser_services-app.ts</li>
+<li>\lib\transmit\router.ts</li>
+<li>\lib\services\docker.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_compose_out">
+<h3>services_compose_out</h3>
+<p>Streams Docker logs to the dashboard UI</p>
+<p><code>interface services_compose_out {
+    status: string;
+}</code></p>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_compose_out</strong> referenced in <em>4</em> files.</p>
+<ul>
+<li>\lib\dashboard\message.ts</li>
+<li>\lib\dashboard\sections\compose_containers.ts</li>
+<li>\lib\services\docker.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_compose_variables">
+<h3>services_compose_variables</h3>
+<p>A key/value list of custom docker compose template variables</p>
+<p><code>interface services_compose_variables {
+    [key:string]: string;
+}</code></p>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_compose_variables</strong> referenced in <em>4</em> files.</p>
+<ul>
+<li>\lib\dashboard\sections\compose_containers.ts</li>
+<li>\lib\transmit\router.ts</li>
+<li>\lib\services\docker.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_dashboard_open">
+<h3>services_dashboard_open</h3>
+<p>Initial payload to populate the dashboard with data</p>
+<p><code>interface services_dashboard_open {
+    compose: services_compose;
+    hashes: string[];
+    id: core_vars_id;
+    logs: {
+        entries: config_log[];
+        max: number;
+        total: number;
+    };
+    mode: type_mode;
+    name: string;
+    notes: string;
+    os: services_os_all;
+    path: core_vars_path;
+    "ports-application": services_ports_application;
+    repository: string;
+    request_http: string;
+    request_ws: string;
+    runtime: string;
+    runtime_version: string;
+    server: services_server_update;
+    sockets: services_socket_application;
+    start_date: number;
+    stats: services_statistics_data;
+    terminal: string[];
+    timeZone_offset: number;
+    version: string;
+}</code></p>
+<section>
+<h4>Type Dependencies</h4>
+<p><strong>services_statistics_data</strong> - <em>\lib\typescript\service_registry.d.ts</em><code>interface services_statistics_data {
+    containers: {
+        [key:string]: supplemental_statistics_item;
+    };
+    duration: number;
+    frequency: number;
+    now: number;
+    records: number;
+}
+// Details necessary to populate statistics graphs in the UI</code></p>
+<p><strong>supplemental_statistics_item</strong> - <em>\lib\typescript\service_supplemental.d.ts</em><code>interface supplemental_statistics_item {
+    cpu: supplemental_statistics_facet;
+    disk_in: supplemental_statistics_facet;
+    disk_out: supplemental_statistics_facet;
+    mem: supplemental_statistics_facet;
+    net_in: supplemental_statistics_facet;
+    net_out: supplemental_statistics_facet;
+    threads: supplemental_statistics_facet;
+}</code></p>
+<p><strong>supplemental_statistics_facet</strong> - <em>\lib\typescript\service_supplemental.d.ts</em><code>interface supplemental_statistics_facet {
+    data: number[];
+    labels: string[];
+}</code></p>
+<p><strong>services_socket_application</strong> - <em>\lib\typescript\service_registry.d.ts</em><code>interface services_socket_application {
+    tcp: supplemental_socket_application_tcp[];
+    time: number;
+    udp: services_udp_socket[];
+}
+// List of network sockets created by this application and all associated details</code></p>
+<p><strong>services_udp_socket</strong> - <em>\lib\typescript\service_registry.d.ts</em><code>interface services_udp_socket {
+    address_destination: string;
+    address_source: string;
+    handler: (message:Buffer) => void;
+    hash: string;
+    multicast_group: string;
+    multicast_interface: string;
+    multicast_membership: string;
+    multicast_source: string;
+    multicast_type: "membership" | "none" | "source";
+    port_destination: number;
+    port_source: number;
+    role: "client" | "server";
+    time: number;
+    type: "ipv4" | "ipv6";
+}
+// Sends information about the creation of a UDP socket</code></p>
+<p><strong>supplemental_socket_application_tcp</strong> - <em>\lib\typescript\service_supplemental.d.ts</em><code>interface supplemental_socket_application_tcp {
+    address: transmit_addresses_socket;
+    encrypted: boolean;
+    hash: string;
+    proxy: string;
+    role: "client" | "server";
+    server_id: string;
+    server_name: string;
+    time: number;
+    type_primary: string;
+    type_secondary: string;
+    userAgent: string;
+}</code></p>
+<p><strong>transmit_addresses_socket</strong> - <em>\lib\typescript\transmit.d.ts</em><code>interface transmit_addresses_socket {
+    local: {
+        address: string;
+        port: number;
+    };
+    remote: {
+        address: string;
+        port: number;
+    };
+}</code></p>
+<p><strong>services_server_update</strong> - <em>\lib\typescript\service_registry.d.ts</em><code>interface services_server_update {
+    [key:string]: supplemental_server;
+}
+// Configuration details and port status for all managed web servers</code></p>
+<p><strong>supplemental_server</strong> - <em>\lib\typescript\service_supplemental.d.ts</em><code>interface supplemental_server {
+    certificates_client: supplemental_certificate_client;
+    config: supplemental_server_config;
+    ports: core_server_ports;
+    sockets: supplemental_socket_application_tcp[];
+}</code></p>
+<p><strong>core_server_ports</strong> - <em>\lib\typescript\core.d.ts</em><code>interface core_server_ports {
+    open: number;
+    secure: number;
+}</code></p>
+<p><strong>supplemental_server_config</strong> - <em>\lib\typescript\service_supplemental.d.ts</em><code>interface supplemental_server_config {
+    activate: boolean;
+    block_list?: {
+        host: string[];
+        ip: string[];
+        referrer: string[];
+    };
+    certificate_path?: transmit_tlsCerts;
+    domain_local: string[];
+    encryption: type_encryption;
+    id?: string;
+    message_segmentation: number;
+    mutual_tls: boolean;
+    name: string;
+    ports: core_server_ports;
+    proxy?: supplemental_server_proxy[];
+    redirect_asset?: {
+        [key:string]: store_string;
+    };
+    redirect_domain?: {
+        [key:string]: type_redirect_domain;
+    };
+    upgrade: boolean;
+}</code></p>
+<p><strong>type_redirect_domain</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_redirect_domain = [string, number, "default" | "open" | "secure"];</code></p>
+<p><strong>store_string</strong> - <em>\lib\typescript\store.d.ts</em><code>interface store_string {
+    [key:string]: string;
+}</code></p>
+<p><strong>supplemental_server_proxy</strong> - <em>\lib\typescript\service_supplemental.d.ts</em><code>interface supplemental_server_proxy {
+    description: string;
+    incoming: supplemental_server_proxy_identity;
+    outgoing: supplemental_server_proxy_identity;
+}</code></p>
+<p><strong>supplemental_server_proxy_identity</strong> - <em>\lib\typescript\service_supplemental.d.ts</em><code>interface supplemental_server_proxy_identity {
+    domain?: string;
+    encryption?: type_encryption;
+    method?: type_http_method;
+    port?: number;
+    resource?: string;
+}</code></p>
+<p><strong>type_http_method</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_http_method = "connect" | "delete" | "get" | "head" | "options" | "patch" | "post" | "put" | "query" | "trace";</code></p>
+<p><strong>type_encryption</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_encryption = "both" | "open" | "secure";</code></p>
+<p><strong>transmit_tlsCerts</strong> - <em>\lib\typescript\transmit.d.ts</em><code>interface transmit_tlsCerts {
+    ca: string;
+    cert: string;
+    key: string;
+}</code></p>
+<p><strong>supplemental_certificate_client</strong> - <em>\lib\typescript\service_supplemental.d.ts</em><code>interface supplemental_certificate_client {
+    crt: string;
+    pfx: string;
+}</code></p>
+<p><strong>services_ports_application</strong> - <em>\lib\typescript\service_registry.d.ts</em><code>interface services_ports_application {
+    data: supplemental_ports_application_item[];
+    time: number;
+}
+// TCP and UDP ports used by Docker containers and web servers created by this application</code></p>
+<p><strong>supplemental_ports_application_item</strong> - <em>\lib\typescript\service_supplemental.d.ts</em><code>interface supplemental_ports_application_item {
+    hash: string;
+    port: number;
+    service: "container" | "server";
+    service_name: string;
+    type: "tcp" | "udp";</code></p>
+<p><strong>core_vars_path</strong> - <em>\lib\typescript\core.d.ts</em><code>interface core_vars_path {
+    cgroup: string;
+    compose: string;
+    compose_empty: string;
+    project: string;
+    runtime: string;
+    sep: "/" | "\\";
+    servers: string;
+}</code></p>
+<p><strong>services_os_all</strong> - <em>\lib\typescript\service_registry.d.ts</em><code>interface services_os_all {
+    devs: services_os_devs;
+    disk: services_os_disk;
+    intr: services_os_intr;
+    main: services_os_main;
+    proc: services_os_proc;
+    serv: services_os_serv;
+    stcp: services_os_sock;
+    sudp: services_os_sock;
+    time: number;
+    user: services_os_user;
+}
+// All the information regarding machine and operating system data</code></p>
+<p><strong>services_os_user</strong> - <em>\lib\typescript\service_registry.d.ts</em><code>interface services_os_user {
+    data: os_user[];
+    time: number;
+}
+// List of user accounts in the OS</code></p>
+<p><strong>os_user</strong> - <em>\lib\typescript\os_lists.d.ts</em><code>interface os_user {
+    lastLogin: number;
+    name: string;
+    proc: number;
+    type: "system" | "user";
+    uid: number;
+}</code></p>
+<p><strong>services_os_sock</strong> - <em>\lib\typescript\service_registry.d.ts</em><code>interface services_os_sock {
+    data: os_sock[];
+    time: number;
+}
+// List of network sockets known to the OS</code></p>
+<p><strong>os_sock</strong> - <em>\lib\typescript\os_lists.d.ts</em><code>interface os_sock {
+    "local-address": string;
+    "local-port": number;
+    process: number;
+    "remote-address": string;
+    "remote-port": number;
+}</code></p>
+<p><strong>services_os_serv</strong> - <em>\lib\typescript\service_registry.d.ts</em><code>interface services_os_serv {
+    data: os_serv[];
+    time: number;
+}
+// List of services known to the OS</code></p>
+<p><strong>os_serv</strong> - <em>\lib\typescript\os_lists.d.ts</em><code>interface os_serv {
+    description: string;
+    name: string;
+    status: string;
+}</code></p>
+<p><strong>services_os_proc</strong> - <em>\lib\typescript\service_registry.d.ts</em><code>interface services_os_proc {
+    data: os_proc[];
+    time: number;
+}
+// List of processes running in the OS</code></p>
+<p><strong>os_proc</strong> - <em>\lib\typescript\os_lists.d.ts</em><code>interface os_proc {
+    id: number;
+    memory: number;
+    name: string;
+    percent: number;
+    time: number;
+    user: string;
+}</code></p>
+<p><strong>services_os_main</strong> - <em>\lib\typescript\service_registry.d.ts</em><code>interface services_os_main {
+    machine: {
+        cpu: {
+            arch: string;
+            cores: number;
+            endianness: string;
+            frequency: number;
+            name: string;
+        };
+        memory: {
+            free: number;
+            speed: string;
+            total: number;
+        };
+    };
+    os: {
+        env: store_string;
+        hostname: string;
+        name: string;
+        path: string[];
+        platform: string;
+        release: string;
+        type: string;
+        uptime: number;
+    };
+    process: {
+        admin: boolean;
+        arch: string;
+        argv: string[];
+        cpuSystem: number;
+        cpuUser: number;
+        cwd: string;
+        memory: {
+            external: number;
+            rss: number;
+            V8: number;
+        };
+        pid: number;
+        platform: string;
+        ppid: number;
+        runtime: string;
+        runtime_version: string;
+        uptime: number;
+        versions: store_string;
+    };
+    time: number;
+    user_account: {
+        gid: number;
+        homedir: string;
+        uid: number;
+    };
+}
+// Factual data about the server's machine and operating system</code></p>
+<p><strong>services_os_intr</strong> - <em>\lib\typescript\service_registry.d.ts</em><code>interface services_os_intr {
+    data: NodeJS.Dict<node_os_NetworkInterfaceInfo[]>;
+    time: number;
+}
+// List of network interfaces </code></p>
+<p><strong>services_os_disk</strong> - <em>\lib\typescript\service_registry.d.ts</em><code>interface services_os_disk {
+    data: os_disk[];
+    time: number;
+}
+// List of storage devices and their partitions</code></p>
+<p><strong>os_disk</strong> - <em>\lib\typescript\os_lists.d.ts</em><code>interface os_disk {
+    bus: string;
+    guid: string;
+    id: string;
+    name: string;
+    partitions: os_disk_partition[];
+    serial: string;
+    size_disk: number;
+}</code></p>
+<p><strong>os_disk_partition</strong> - <em>\lib\typescript\os_lists.d.ts</em><code>interface os_disk_partition {
+    active: boolean;
+    bootable: boolean;
+    children: os_disk_partition[];
+    diskId: string;
+    diskName: string;
+    file_system: string;
+    hidden: boolean;
+    id: string;
+    path: string;
+    read_only: boolean;
+    size_free: number;
+    size_free_percent: number;
+    size_total: number;
+    size_used: number;
+    size_used_percent: number;
+    type: string;
+}</code></p>
+<p><strong>services_os_devs</strong> - <em>\lib\typescript\service_registry.d.ts</em><code>interface services_os_devs {
+    data: os_devs[];
+    time: number;
+}
+// List of devices attached to the OS</code></p>
+<p><strong>os_devs</strong> - <em>\lib\typescript\os_lists.d.ts</em><code>interface os_devs {
+    kernel_module: string;
+    name: string;
+    type: string;
+}</code></p>
+<p><strong>type_mode</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_mode = "certificate" | "demo" | "server" | "test-dashboard" | "test-performance" | "test-proxy";</code></p>
+<p><strong>config_log</strong> - <em>\lib\typescript\config.d.ts</em><code>interface config_log {
+    error: node_childProcess_ExecException | node_error | TypeError;
+    message: string;
+    origin: string;
+    section: type_dashboard_sections | "certificate" | "dashboard" | "startup" | "test-automation";
+    status: type_dashboard_status;
+    time: number;
+}</code></p>
+<p><strong>type_dashboard_status</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_dashboard_status = "error" | "informational";</code></p>
+<p><strong>type_dashboard_sections</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_dashboard_sections = type_dashboard_features | "faq" | "help";</code></p>
+<p><strong>type_dashboard_features</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_dashboard_features = type_dashboard_init | type_dashboard_tables;</code></p>
+<p><strong>type_dashboard_tables</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_dashboard_tables = "devices" | "ports-application" | "processes" | "services-os" | "sockets-application-tcp" | "sockets-application-udp" | "sockets-os-tcp" | "sockets-os-udp" | "users";</code></p>
+<p><strong>type_dashboard_init</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_dashboard_init = "application-logs" | "compose-containers" | "disks" | "dns-query" | "file-system" | "hash" | "interfaces" | "message-inspection" | "notes" | "os-machine" | "servers-web" | "services-app" | "statistics-resources" | "terminal" | "test-http" | "test-performance" | "test-websocket" | "udp-socket";</code></p>
+<p><strong>node_error</strong> - <em>\lib\typescript\node.d.ts</em><code>type node_error = NodeJS.ErrnoException;</code></p>
+<p><strong>node_childProcess_ExecException</strong> - <em>\lib\typescript\node.d.ts</em><code>type node_childProcess_ExecException = ExecException;</code></p>
+<p><strong>core_vars_id</strong> - <em>\lib\typescript\core.d.ts</em><code>interface core_vars_id {
+    dashboard_server: string;
+    machine: string;
+}</code></p>
+<p><strong>services_compose</strong> - <em>\lib\typescript\service_registry.d.ts</em><code>interface services_compose {
+    containers: store_compose;
+    status: string;
+    time: number;
+    variables: store_string;
+}
+// Docker compose objects and their corresponding status</code></p>
+<p><strong>store_compose</strong> - <em>\lib\typescript\store.d.ts</em><code>interface store_compose {
+    [key:string]: core_compose_container;
+}</code></p>
+<p><strong>core_compose_container</strong> - <em>\lib\typescript\core.d.ts</em><code>interface core_compose_container {
+    compose: string;
+    created: number;
+    description: string;
+    id: string;
+    image: string;
+    license: string;
+    location: string;
+    name: string;
+    ports: type_docker_ports;
+    state: type_docker_state;
+    status: string;
+    version: string;
+}</code></p>
+<p><strong>type_docker_state</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_docker_state = "created" | "dead" | "exited" | "paused" | "removing" | "restarting" | "running";</code></p>
+<p><strong>type_docker_ports</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_docker_ports = [number, "tcp"|"udp"][];</code></p>
+</section>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_dashboard_open</strong> referenced in <em>4</em> files.</p>
+<ul>
+<li>\lib\dashboard\message.ts</li>
+<li>\lib\transmit\connection.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+<li>\lib\typescript\browser.d.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_demo">
+<h3>services_demo</h3>
+<p>}</p>
+<p><code>interface services_demo {
+    child?: node_childProcess_ChildProcess;
+    port: number;
+    process: number;
+    socket: string;
+    time: number;
+    time_string: string;</code></p>
+<section>
+<h4>Type Dependencies</h4>
+<p><strong>node_childProcess_ChildProcess</strong> - <em>\lib\typescript\node.d.ts</em><code>type node_childProcess_ChildProcess = ChildProcess;</code></p>
+</section>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_demo</strong> referenced in <em>4</em> files.</p>
+<ul>
+<li>\lib\services\demo.ts</li>
+<li>\lib\transmit\router.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+<li>\lib\typescript\store.d.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_dns_input">
+<h3>services_dns_input</h3>
+<p>A user's request to execute a DNS query</p>
+<p><code>interface services_dns_input {
+    names: string[];
+    reverse: boolean;
+    types: string;
+}</code></p>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_dns_input</strong> referenced in <em>4</em> files.</p>
+<ul>
+<li>\lib\services\dns.ts</li>
+<li>\lib\dashboard\sections\dns_query.ts</li>
+<li>\lib\transmit\router.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_dns_output">
+<h3>services_dns_output</h3>
+<p>The output of a forward DNS query</p>
+<p><code>interface services_dns_output {
+    [key:string]: {
+        "A"?: type_dns_records;
+        "AAAA"?: type_dns_records;
+        "ANY"?: type_dns_records;
+        "CAA"?: type_dns_records;
+        "CNAME"?: type_dns_records;
+        "MX"?: type_dns_records;
+        "NAPTR"?: type_dns_records;
+        "NS"?: type_dns_records;
+        "PTR"?: type_dns_records;
+        "SOA"?: type_dns_records;
+        "SRV"?: type_dns_records;
+        "TLSA"?: type_dns_records;
+        "TXT"?: type_dns_records;
+    };
+}</code></p>
+<section>
+<h4>Type Dependencies</h4>
+<p><strong>type_dns_records</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_dns_records = node_dns_anyRecord[] | node_dns_caaRecord[] | node_dns_mxRecord[] | node_dns_naptrRecord[] | node_dns_soaRecord | node_dns_srvRecord[] | node_dns_TlsaRecord[] | string[] | string[][];</code></p>
+<p><strong>node_dns_TlsaRecord</strong> - <em>\lib\typescript\node.d.ts</em><code>type node_dns_TlsaRecord = TlsaRecord;</code></p>
+<p><strong>node_dns_srvRecord</strong> - <em>\lib\typescript\node.d.ts</em><code>type node_dns_srvRecord = SrvRecord;</code></p>
+<p><strong>node_dns_soaRecord</strong> - <em>\lib\typescript\node.d.ts</em><code>type node_dns_soaRecord = SoaRecord;</code></p>
+<p><strong>node_dns_naptrRecord</strong> - <em>\lib\typescript\node.d.ts</em><code>type node_dns_naptrRecord = NaptrRecord;</code></p>
+<p><strong>node_dns_mxRecord</strong> - <em>\lib\typescript\node.d.ts</em><code>type node_dns_mxRecord = MxRecord;</code></p>
+<p><strong>node_dns_caaRecord</strong> - <em>\lib\typescript\node.d.ts</em><code>type node_dns_caaRecord = CaaRecord;</code></p>
+<p><strong>node_dns_anyRecord</strong> - <em>\lib\typescript\node.d.ts</em><code>type node_dns_anyRecord = AnyRecord;</code></p>
+</section>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_dns_output</strong> referenced in <em>4</em> files.</p>
+<ul>
+<li>\lib\dashboard\message.ts</li>
+<li>\lib\services\dns.ts</li>
+<li>\lib\dashboard\sections\dns_query.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_dns_reverse">
+<h3>services_dns_reverse</h3>
+<p>The output of a reverse DNS query</p>
+<p><code>interface services_dns_reverse {
+    hostnames: store_string_list;
+    reverse: true;
+}</code></p>
+<section>
+<h4>Type Dependencies</h4>
+<p><strong>store_string_list</strong> - <em>\lib\typescript\store.d.ts</em><code>interface store_string_list {
+    [key:string]: string[];
+}</code></p>
+</section>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_dns_reverse</strong> referenced in <em>4</em> files.</p>
+<ul>
+<li>\lib\dashboard\message.ts</li>
+<li>\lib\services\dns.ts</li>
+<li>\lib\dashboard\sections\dns_query.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_file_system">
+<h3>services_file_system</h3>
+<p>File system list output as well as the user request details</p>
+<p><code>interface services_file_system {
+    address: string;
+    children: boolean;
+    depth: number;
+    directory_size: boolean;
+    dirs: type_directory_item[];
+    failures: string[];
+    file: string;
+    mime: string;
+    parent: type_directory_item;
+    path_style: "absolute" | "relative";
+    search: string;
+    sep: "/"|"\\";
+}</code></p>
+<section>
+<h4>Type Dependencies</h4>
+<p><strong>type_directory_item</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_directory_item = [string, type_file, number, number, core_directory_data, string];</code></p>
+</section>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_file_system</strong> referenced in <em>5</em> files.</p>
+<ul>
+<li>\lib\dashboard\sections\file_system.ts</li>
+<li>\lib\dashboard\message.ts</li>
+<li>\lib\transmit\router.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+<li>\lib\services\fileSystem.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_hash">
+<h3>services_hash</h3>
+<p>Hash and base64 computational output as well as the user request details</p>
+<p><code>interface services_hash {
+    algorithm: string;
+    base64: boolean;
+    digest: "base64" | "hex";
+    size: number;
+    type: type_hash_input;
+    value: string;
+}</code></p>
+<section>
+<h4>Type Dependencies</h4>
+<p><strong>type_hash_input</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_hash_input = "direct" | "file";</code></p>
+</section>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_hash</strong> referenced in <em>5</em> files.</p>
+<ul>
+<li>\lib\dashboard\message.ts</li>
+<li>\lib\dashboard\sections\hash.ts</li>
+<li>\lib\transmit\router.ts</li>
+<li>\lib\services\hash.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_log">
+<h3>services_log</h3>
+<p>Provides a log entry to the UI and allows for sending JS errors from the UI</p>
+<p><code>interface services_log {
+    log: config_log;
+    total: number;
+}</code></p>
+<section>
+<h4>Type Dependencies</h4>
+<p><strong>config_log</strong> - <em>\lib\typescript\config.d.ts</em><code>interface config_log {
+    error: node_childProcess_ExecException | node_error | TypeError;
+    message: string;
+    origin: string;
+    section: type_dashboard_sections | "certificate" | "dashboard" | "startup" | "test-automation";
+    status: type_dashboard_status;
+    time: number;
+}</code></p>
+<p><strong>type_dashboard_status</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_dashboard_status = "error" | "informational";</code></p>
+<p><strong>type_dashboard_sections</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_dashboard_sections = type_dashboard_features | "faq" | "help";</code></p>
+<p><strong>type_dashboard_features</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_dashboard_features = type_dashboard_init | type_dashboard_tables;</code></p>
+<p><strong>type_dashboard_tables</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_dashboard_tables = "devices" | "ports-application" | "processes" | "services-os" | "sockets-application-tcp" | "sockets-application-udp" | "sockets-os-tcp" | "sockets-os-udp" | "users";</code></p>
+<p><strong>type_dashboard_init</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_dashboard_init = "application-logs" | "compose-containers" | "disks" | "dns-query" | "file-system" | "hash" | "interfaces" | "message-inspection" | "notes" | "os-machine" | "servers-web" | "services-app" | "statistics-resources" | "terminal" | "test-http" | "test-performance" | "test-websocket" | "udp-socket";</code></p>
+<p><strong>node_error</strong> - <em>\lib\typescript\node.d.ts</em><code>type node_error = NodeJS.ErrnoException;</code></p>
+<p><strong>node_childProcess_ExecException</strong> - <em>\lib\typescript\node.d.ts</em><code>type node_childProcess_ExecException = ExecException;</code></p>
+</section>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_log</strong> referenced in <em>6</em> files.</p>
+<ul>
+<li>\lib\dashboard\execute.ts</li>
+<li>\lib\dashboard\message.ts</li>
+<li>\lib\core\log.ts</li>
+<li>\lib\transmit\router.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+<li>\lib\dashboard\sections\application_logs.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_message_inspection">
+<h3>services_message_inspection</h3>
+<p>Initiates streaming of Docker logs and messaging traversing supported web servers to the UI as well as the actions to start/stop/change that messaging</p>
+<p><code>interface services_message_inspection {
+    count: number;
+    direction: "in" | "out";
+    maximum_size: number;
+    message: string;
+    service: string;
+    throttle_size: number;
+    throttle_time: number;
+    type: "docker-container" | "web-server";
+}</code></p>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_message_inspection</strong> referenced in <em>8</em> files.</p>
+<ul>
+<li>\lib\dashboard\message.ts</li>
+<li>\lib\dashboard\sections\message_inspection.ts</li>
+<li>\lib\transmit\socket_extension.ts</li>
+<li>\lib\transmit\router.ts</li>
+<li>\lib\transmit\send.ts</li>
+<li>\lib\typescript\core.d.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+<li>\lib\services\message_inspection.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_notes">
+<h3>services_notes</h3>
+<p>Sends changes to user notes from the UI to offline storage and broadcasts those changes to other devices</p>
+<p><code>interface services_notes {
+    notes: string;
+}</code></p>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_notes</strong> referenced in <em>4</em> files.</p>
+<ul>
+<li>\lib\dashboard\message.ts</li>
+<li>\lib\dashboard\sections\notes.ts</li>
+<li>\lib\transmit\router.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_os_all">
+<h3>services_os_all</h3>
+<p>All the information regarding machine and operating system data</p>
+<p><code>interface services_os_all {
+    devs: services_os_devs;
+    disk: services_os_disk;
+    intr: services_os_intr;
+    main: services_os_main;
+    proc: services_os_proc;
+    serv: services_os_serv;
+    stcp: services_os_sock;
+    sudp: services_os_sock;
+    time: number;
+    user: services_os_user;
+}</code></p>
+<section>
+<h4>Type Dependencies</h4>
+<p><strong>services_os_user</strong> - <em>\lib\typescript\service_registry.d.ts</em><code>interface services_os_user {
+    data: os_user[];
+    time: number;
+}
+// List of user accounts in the OS</code></p>
+<p><strong>os_user</strong> - <em>\lib\typescript\os_lists.d.ts</em><code>interface os_user {
+    lastLogin: number;
+    name: string;
+    proc: number;
+    type: "system" | "user";
+    uid: number;
+}</code></p>
+<p><strong>services_os_sock</strong> - <em>\lib\typescript\service_registry.d.ts</em><code>interface services_os_sock {
+    data: os_sock[];
+    time: number;
+}
+// List of network sockets known to the OS</code></p>
+<p><strong>os_sock</strong> - <em>\lib\typescript\os_lists.d.ts</em><code>interface os_sock {
+    "local-address": string;
+    "local-port": number;
+    process: number;
+    "remote-address": string;
+    "remote-port": number;
+}</code></p>
+<p><strong>services_os_serv</strong> - <em>\lib\typescript\service_registry.d.ts</em><code>interface services_os_serv {
+    data: os_serv[];
+    time: number;
+}
+// List of services known to the OS</code></p>
+<p><strong>os_serv</strong> - <em>\lib\typescript\os_lists.d.ts</em><code>interface os_serv {
+    description: string;
+    name: string;
+    status: string;
+}</code></p>
+<p><strong>services_os_proc</strong> - <em>\lib\typescript\service_registry.d.ts</em><code>interface services_os_proc {
+    data: os_proc[];
+    time: number;
+}
+// List of processes running in the OS</code></p>
+<p><strong>os_proc</strong> - <em>\lib\typescript\os_lists.d.ts</em><code>interface os_proc {
+    id: number;
+    memory: number;
+    name: string;
+    percent: number;
+    time: number;
+    user: string;
+}</code></p>
+<p><strong>services_os_main</strong> - <em>\lib\typescript\service_registry.d.ts</em><code>interface services_os_main {
+    machine: {
+        cpu: {
+            arch: string;
+            cores: number;
+            endianness: string;
+            frequency: number;
+            name: string;
+        };
+        memory: {
+            free: number;
+            speed: string;
+            total: number;
+        };
+    };
+    os: {
+        env: store_string;
+        hostname: string;
+        name: string;
+        path: string[];
+        platform: string;
+        release: string;
+        type: string;
+        uptime: number;
+    };
+    process: {
+        admin: boolean;
+        arch: string;
+        argv: string[];
+        cpuSystem: number;
+        cpuUser: number;
+        cwd: string;
+        memory: {
+            external: number;
+            rss: number;
+            V8: number;
+        };
+        pid: number;
+        platform: string;
+        ppid: number;
+        runtime: string;
+        runtime_version: string;
+        uptime: number;
+        versions: store_string;
+    };
+    time: number;
+    user_account: {
+        gid: number;
+        homedir: string;
+        uid: number;
+    };
+}
+// Factual data about the server's machine and operating system</code></p>
+<p><strong>store_string</strong> - <em>\lib\typescript\store.d.ts</em><code>interface store_string {
+    [key:string]: string;
+}</code></p>
+<p><strong>services_os_intr</strong> - <em>\lib\typescript\service_registry.d.ts</em><code>interface services_os_intr {
+    data: NodeJS.Dict<node_os_NetworkInterfaceInfo[]>;
+    time: number;
+}
+// List of network interfaces </code></p>
+<p><strong>services_os_disk</strong> - <em>\lib\typescript\service_registry.d.ts</em><code>interface services_os_disk {
+    data: os_disk[];
+    time: number;
+}
+// List of storage devices and their partitions</code></p>
+<p><strong>os_disk</strong> - <em>\lib\typescript\os_lists.d.ts</em><code>interface os_disk {
+    bus: string;
+    guid: string;
+    id: string;
+    name: string;
+    partitions: os_disk_partition[];
+    serial: string;
+    size_disk: number;
+}</code></p>
+<p><strong>os_disk_partition</strong> - <em>\lib\typescript\os_lists.d.ts</em><code>interface os_disk_partition {
+    active: boolean;
+    bootable: boolean;
+    children: os_disk_partition[];
+    diskId: string;
+    diskName: string;
+    file_system: string;
+    hidden: boolean;
+    id: string;
+    path: string;
+    read_only: boolean;
+    size_free: number;
+    size_free_percent: number;
+    size_total: number;
+    size_used: number;
+    size_used_percent: number;
+    type: string;
+}</code></p>
+<p><strong>services_os_devs</strong> - <em>\lib\typescript\service_registry.d.ts</em><code>interface services_os_devs {
+    data: os_devs[];
+    time: number;
+}
+// List of devices attached to the OS</code></p>
+<p><strong>os_devs</strong> - <em>\lib\typescript\os_lists.d.ts</em><code>interface os_devs {
+    kernel_module: string;
+    name: string;
+    type: string;
+}</code></p>
+</section>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_os_all</strong> referenced in <em>6</em> files.</p>
+<ul>
+<li>\lib\utilities\os_demo.ts</li>
+<li>\lib\utilities\os_lists.ts</li>
+<li>\lib\dashboard\message.ts</li>
+<li>\lib\transmit\router.ts</li>
+<li>\lib\typescript\core.d.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_os_devs">
+<h3>services_os_devs</h3>
+<p>List of devices attached to the OS</p>
+<p><code>interface services_os_devs {
+    data: os_devs[];
+    time: number;
+}</code></p>
+<section>
+<h4>Type Dependencies</h4>
+<p><strong>os_devs</strong> - <em>\lib\typescript\os_lists.d.ts</em><code>interface os_devs {
+    kernel_module: string;
+    name: string;
+    type: string;
+}</code></p>
+</section>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_os_devs</strong> referenced in <em>7</em> files.</p>
+<ul>
+<li>\lib\dashboard\tables.ts</li>
+<li>\lib\utilities\os_demo.ts</li>
+<li>\lib\utilities\os_lists.ts</li>
+<li>\lib\dashboard\message.ts</li>
+<li>\lib\transmit\router.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+<li>\lib\typescript\types.d.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_os_disk">
+<h3>services_os_disk</h3>
+<p>List of storage devices and their partitions</p>
+<p><code>interface services_os_disk {
+    data: os_disk[];
+    time: number;
+}</code></p>
+<section>
+<h4>Type Dependencies</h4>
+<p><strong>os_disk</strong> - <em>\lib\typescript\os_lists.d.ts</em><code>interface os_disk {
+    bus: string;
+    guid: string;
+    id: string;
+    name: string;
+    partitions: os_disk_partition[];
+    serial: string;
+    size_disk: number;
+}</code></p>
+<p><strong>os_disk_partition</strong> - <em>\lib\typescript\os_lists.d.ts</em><code>interface os_disk_partition {
+    active: boolean;
+    bootable: boolean;
+    children: os_disk_partition[];
+    diskId: string;
+    diskName: string;
+    file_system: string;
+    hidden: boolean;
+    id: string;
+    path: string;
+    read_only: boolean;
+    size_free: number;
+    size_free_percent: number;
+    size_total: number;
+    size_used: number;
+    size_used_percent: number;
+    type: string;
+}</code></p>
+</section>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_os_disk</strong> referenced in <em>6</em> files.</p>
+<ul>
+<li>\lib\utilities\os_demo.ts</li>
+<li>\lib\utilities\os_lists.ts</li>
+<li>\lib\dashboard\message.ts</li>
+<li>\lib\dashboard\sections\disks.ts</li>
+<li>\lib\transmit\router.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_os_intr">
+<h3>services_os_intr</h3>
+<p>List of network interfaces </p>
+<p><code>interface services_os_intr {
+    data: NodeJS.Dict<node_os_NetworkInterfaceInfo[]>;
+    time: number;
+}</code></p>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_os_intr</strong> referenced in <em>6</em> files.</p>
+<ul>
+<li>\lib\utilities\os_demo.ts</li>
+<li>\lib\utilities\os_lists.ts</li>
+<li>\lib\dashboard\message.ts</li>
+<li>\lib\dashboard\sections\interfaces.ts</li>
+<li>\lib\transmit\router.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_os_main">
+<h3>services_os_main</h3>
+<p>Factual data about the server's machine and operating system</p>
+<p><code>interface services_os_main {
+    machine: {
+        cpu: {
+            arch: string;
+            cores: number;
+            endianness: string;
+            frequency: number;
+            name: string;
+        };
+        memory: {
+            free: number;
+            speed: string;
+            total: number;
+        };
+    };
+    os: {
+        env: store_string;
+        hostname: string;
+        name: string;
+        path: string[];
+        platform: string;
+        release: string;
+        type: string;
+        uptime: number;
+    };
+    process: {
+        admin: boolean;
+        arch: string;
+        argv: string[];
+        cpuSystem: number;
+        cpuUser: number;
+        cwd: string;
+        memory: {
+            external: number;
+            rss: number;
+            V8: number;
+        };
+        pid: number;
+        platform: string;
+        ppid: number;
+        runtime: string;
+        runtime_version: string;
+        uptime: number;
+        versions: store_string;
+    };
+    time: number;
+    user_account: {
+        gid: number;
+        homedir: string;
+        uid: number;
+    };
+}</code></p>
+<section>
+<h4>Type Dependencies</h4>
+<p><strong>store_string</strong> - <em>\lib\typescript\store.d.ts</em><code>interface store_string {
+    [key:string]: string;
+}</code></p>
+</section>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_os_main</strong> referenced in <em>7</em> files.</p>
+<ul>
+<li>\lib\utilities\os_demo.ts</li>
+<li>\lib\utilities\os_lists.ts</li>
+<li>\lib\dashboard\message.ts</li>
+<li>\lib\dashboard\sections\os_machine.ts</li>
+<li>\lib\transmit\router.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+<li>\lib\test\performance\index.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_os_proc">
+<h3>services_os_proc</h3>
+<p>List of processes running in the OS</p>
+<p><code>interface services_os_proc {
+    data: os_proc[];
+    time: number;
+}</code></p>
+<section>
+<h4>Type Dependencies</h4>
+<p><strong>os_proc</strong> - <em>\lib\typescript\os_lists.d.ts</em><code>interface os_proc {
+    id: number;
+    memory: number;
+    name: string;
+    percent: number;
+    time: number;
+    user: string;
+}</code></p>
+</section>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_os_proc</strong> referenced in <em>7</em> files.</p>
+<ul>
+<li>\lib\dashboard\tables.ts</li>
+<li>\lib\utilities\os_demo.ts</li>
+<li>\lib\utilities\os_lists.ts</li>
+<li>\lib\dashboard\message.ts</li>
+<li>\lib\transmit\router.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+<li>\lib\typescript\types.d.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_os_serv">
+<h3>services_os_serv</h3>
+<p>List of services known to the OS</p>
+<p><code>interface services_os_serv {
+    data: os_serv[];
+    time: number;
+}</code></p>
+<section>
+<h4>Type Dependencies</h4>
+<p><strong>os_serv</strong> - <em>\lib\typescript\os_lists.d.ts</em><code>interface os_serv {
+    description: string;
+    name: string;
+    status: string;
+}</code></p>
+</section>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_os_serv</strong> referenced in <em>7</em> files.</p>
+<ul>
+<li>\lib\dashboard\tables.ts</li>
+<li>\lib\utilities\os_demo.ts</li>
+<li>\lib\utilities\os_lists.ts</li>
+<li>\lib\dashboard\message.ts</li>
+<li>\lib\transmit\router.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+<li>\lib\typescript\types.d.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_os_sock">
+<h3>services_os_sock</h3>
+<p>List of network sockets known to the OS</p>
+<p><code>interface services_os_sock {
+    data: os_sock[];
+    time: number;
+}</code></p>
+<section>
+<h4>Type Dependencies</h4>
+<p><strong>os_sock</strong> - <em>\lib\typescript\os_lists.d.ts</em><code>interface os_sock {
+    "local-address": string;
+    "local-port": number;
+    process: number;
+    "remote-address": string;
+    "remote-port": number;
+}</code></p>
+</section>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_os_sock</strong> referenced in <em>3</em> files.</p>
+<ul>
+<li>\lib\utilities\os_demo.ts</li>
+<li>\lib\transmit\router.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_os_user">
+<h3>services_os_user</h3>
+<p>List of user accounts in the OS</p>
+<p><code>interface services_os_user {
+    data: os_user[];
+    time: number;
+}</code></p>
+<section>
+<h4>Type Dependencies</h4>
+<p><strong>os_user</strong> - <em>\lib\typescript\os_lists.d.ts</em><code>interface os_user {
+    lastLogin: number;
+    name: string;
+    proc: number;
+    type: "system" | "user";
+    uid: number;
+}</code></p>
+</section>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_os_user</strong> referenced in <em>7</em> files.</p>
+<ul>
+<li>\lib\dashboard\tables.ts</li>
+<li>\lib\utilities\os_demo.ts</li>
+<li>\lib\utilities\os_lists.ts</li>
+<li>\lib\dashboard\message.ts</li>
+<li>\lib\transmit\router.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+<li>\lib\typescript\types.d.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_ports_application">
+<h3>services_ports_application</h3>
+<p>TCP and UDP ports used by Docker containers and web servers created by this application</p>
+<p><code>interface services_ports_application {
+    data: supplemental_ports_application_item[];
+    time: number;
+}</code></p>
+<section>
+<h4>Type Dependencies</h4>
+<p><strong>supplemental_ports_application_item</strong> - <em>\lib\typescript\service_supplemental.d.ts</em><code>interface supplemental_ports_application_item {
+    hash: string;
+    port: number;
+    service: "container" | "server";
+    service_name: string;
+    type: "tcp" | "udp";</code></p>
+</section>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_ports_application</strong> referenced in <em>6</em> files.</p>
+<ul>
+<li>\lib\dashboard\tables.ts</li>
+<li>\lib\dashboard\message.ts</li>
+<li>\lib\services\ports_application.ts</li>
+<li>\lib\transmit\router.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+<li>\lib\typescript\types.d.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_server_action">
+<h3>services_server_action</h3>
+<p>A user requested action to activate, stop, remove, or modify a web server</p>
+<p><code>interface services_server_action {
+    action: type_server_action;
+    server: supplemental_server_config;
+}</code></p>
+<section>
+<h4>Type Dependencies</h4>
+<p><strong>supplemental_server_config</strong> - <em>\lib\typescript\service_supplemental.d.ts</em><code>interface supplemental_server_config {
+    activate: boolean;
+    block_list?: {
+        host: string[];
+        ip: string[];
+        referrer: string[];
+    };
+    certificate_path?: transmit_tlsCerts;
+    domain_local: string[];
+    encryption: type_encryption;
+    id?: string;
+    message_segmentation: number;
+    mutual_tls: boolean;
+    name: string;
+    ports: core_server_ports;
+    proxy?: supplemental_server_proxy[];
+    redirect_asset?: {
+        [key:string]: store_string;
+    };
+    redirect_domain?: {
+        [key:string]: type_redirect_domain;
+    };
+    upgrade: boolean;
+}</code></p>
+<p><strong>type_redirect_domain</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_redirect_domain = [string, number, "default" | "open" | "secure"];</code></p>
+<p><strong>store_string</strong> - <em>\lib\typescript\store.d.ts</em><code>interface store_string {
+    [key:string]: string;
+}</code></p>
+<p><strong>supplemental_server_proxy</strong> - <em>\lib\typescript\service_supplemental.d.ts</em><code>interface supplemental_server_proxy {
+    description: string;
+    incoming: supplemental_server_proxy_identity;
+    outgoing: supplemental_server_proxy_identity;
+}</code></p>
+<p><strong>supplemental_server_proxy_identity</strong> - <em>\lib\typescript\service_supplemental.d.ts</em><code>interface supplemental_server_proxy_identity {
+    domain?: string;
+    encryption?: type_encryption;
+    method?: type_http_method;
+    port?: number;
+    resource?: string;
+}</code></p>
+<p><strong>type_http_method</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_http_method = "connect" | "delete" | "get" | "head" | "options" | "patch" | "post" | "put" | "query" | "trace";</code></p>
+<p><strong>type_encryption</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_encryption = "both" | "open" | "secure";</code></p>
+<p><strong>core_server_ports</strong> - <em>\lib\typescript\core.d.ts</em><code>interface core_server_ports {
+    open: number;
+    secure: number;
+}</code></p>
+<p><strong>transmit_tlsCerts</strong> - <em>\lib\typescript\transmit.d.ts</em><code>interface transmit_tlsCerts {
+    ca: string;
+    cert: string;
+    key: string;
+}</code></p>
+<p><strong>type_server_action</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_server_action = type_server_action_halt | "activate" | "add" | "update";</code></p>
+<p><strong>type_server_action_halt</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_server_action_halt = "deactivate" | "destroy" | "modify";</code></p>
+</section>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_server_action</strong> referenced in <em>6</em> files.</p>
+<ul>
+<li>\lib\server\server_halt.ts</li>
+<li>\lib\dashboard\sections\servers_web.ts</li>
+<li>\lib\server\server_create.ts</li>
+<li>\lib\transmit\router.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+<li>\lib\server\index.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_server_update">
+<h3>services_server_update</h3>
+<p>Configuration details and port status for all managed web servers</p>
+<p><code>interface services_server_update {
+    [key:string]: supplemental_server;
+}</code></p>
+<section>
+<h4>Type Dependencies</h4>
+<p><strong>supplemental_server</strong> - <em>\lib\typescript\service_supplemental.d.ts</em><code>interface supplemental_server {
+    certificates_client: supplemental_certificate_client;
+    config: supplemental_server_config;
+    ports: core_server_ports;
+    sockets: supplemental_socket_application_tcp[];
+}</code></p>
+<p><strong>supplemental_socket_application_tcp</strong> - <em>\lib\typescript\service_supplemental.d.ts</em><code>interface supplemental_socket_application_tcp {
+    address: transmit_addresses_socket;
+    encrypted: boolean;
+    hash: string;
+    proxy: string;
+    role: "client" | "server";
+    server_id: string;
+    server_name: string;
+    time: number;
+    type_primary: string;
+    type_secondary: string;
+    userAgent: string;
+}</code></p>
+<p><strong>transmit_addresses_socket</strong> - <em>\lib\typescript\transmit.d.ts</em><code>interface transmit_addresses_socket {
+    local: {
+        address: string;
+        port: number;
+    };
+    remote: {
+        address: string;
+        port: number;
+    };
+}</code></p>
+<p><strong>core_server_ports</strong> - <em>\lib\typescript\core.d.ts</em><code>interface core_server_ports {
+    open: number;
+    secure: number;
+}</code></p>
+<p><strong>supplemental_server_config</strong> - <em>\lib\typescript\service_supplemental.d.ts</em><code>interface supplemental_server_config {
+    activate: boolean;
+    block_list?: {
+        host: string[];
+        ip: string[];
+        referrer: string[];
+    };
+    certificate_path?: transmit_tlsCerts;
+    domain_local: string[];
+    encryption: type_encryption;
+    id?: string;
+    message_segmentation: number;
+    mutual_tls: boolean;
+    name: string;
+    ports: core_server_ports;
+    proxy?: supplemental_server_proxy[];
+    redirect_asset?: {
+        [key:string]: store_string;
+    };
+    redirect_domain?: {
+        [key:string]: type_redirect_domain;
+    };
+    upgrade: boolean;
+}</code></p>
+<p><strong>type_redirect_domain</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_redirect_domain = [string, number, "default" | "open" | "secure"];</code></p>
+<p><strong>store_string</strong> - <em>\lib\typescript\store.d.ts</em><code>interface store_string {
+    [key:string]: string;
+}</code></p>
+<p><strong>supplemental_server_proxy</strong> - <em>\lib\typescript\service_supplemental.d.ts</em><code>interface supplemental_server_proxy {
+    description: string;
+    incoming: supplemental_server_proxy_identity;
+    outgoing: supplemental_server_proxy_identity;
+}</code></p>
+<p><strong>supplemental_server_proxy_identity</strong> - <em>\lib\typescript\service_supplemental.d.ts</em><code>interface supplemental_server_proxy_identity {
+    domain?: string;
+    encryption?: type_encryption;
+    method?: type_http_method;
+    port?: number;
+    resource?: string;
+}</code></p>
+<p><strong>type_http_method</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_http_method = "connect" | "delete" | "get" | "head" | "options" | "patch" | "post" | "put" | "query" | "trace";</code></p>
+<p><strong>type_encryption</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_encryption = "both" | "open" | "secure";</code></p>
+<p><strong>transmit_tlsCerts</strong> - <em>\lib\typescript\transmit.d.ts</em><code>interface transmit_tlsCerts {
+    ca: string;
+    cert: string;
+    key: string;
+}</code></p>
+<p><strong>supplemental_certificate_client</strong> - <em>\lib\typescript\service_supplemental.d.ts</em><code>interface supplemental_certificate_client {
+    crt: string;
+    pfx: string;
+}</code></p>
+</section>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_server_update</strong> referenced in <em>8</em> files.</p>
+<ul>
+<li>\lib\dashboard\sections\statistics_resources.ts</li>
+<li>\lib\dashboard\message.ts</li>
+<li>\lib\server\server_start.ts</li>
+<li>\lib\dashboard\sections\servers_web.ts</li>
+<li>\lib\dashboard\sections\message_inspection.ts</li>
+<li>\lib\typescript\core.d.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+<li>\lib\server\index.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_socket_application">
+<h3>services_socket_application</h3>
+<p>List of network sockets created by this application and all associated details</p>
+<p><code>interface services_socket_application {
+    tcp: supplemental_socket_application_tcp[];
+    time: number;
+    udp: services_udp_socket[];
+}</code></p>
+<section>
+<h4>Type Dependencies</h4>
+<p><strong>services_udp_socket</strong> - <em>\lib\typescript\service_registry.d.ts</em><code>interface services_udp_socket {
+    address_destination: string;
+    address_source: string;
+    handler: (message:Buffer) => void;
+    hash: string;
+    multicast_group: string;
+    multicast_interface: string;
+    multicast_membership: string;
+    multicast_source: string;
+    multicast_type: "membership" | "none" | "source";
+    port_destination: number;
+    port_source: number;
+    role: "client" | "server";
+    time: number;
+    type: "ipv4" | "ipv6";
+}
+// Sends information about the creation of a UDP socket</code></p>
+<p><strong>supplemental_socket_application_tcp</strong> - <em>\lib\typescript\service_supplemental.d.ts</em><code>interface supplemental_socket_application_tcp {
+    address: transmit_addresses_socket;
+    encrypted: boolean;
+    hash: string;
+    proxy: string;
+    role: "client" | "server";
+    server_id: string;
+    server_name: string;
+    time: number;
+    type_primary: string;
+    type_secondary: string;
+    userAgent: string;
+}</code></p>
+<p><strong>transmit_addresses_socket</strong> - <em>\lib\typescript\transmit.d.ts</em><code>interface transmit_addresses_socket {
+    local: {
+        address: string;
+        port: number;
+    };
+    remote: {
+        address: string;
+        port: number;
+    };
+}</code></p>
+</section>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_socket_application</strong> referenced in <em>6</em> files.</p>
+<ul>
+<li>\lib\dashboard\tables.ts</li>
+<li>\lib\dashboard\message.ts</li>
+<li>\lib\transmit\socket_list_build.ts</li>
+<li>\lib\transmit\router.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+<li>\lib\typescript\types.d.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_statistics_change">
+<h3>services_statistics_change</h3>
+<p>Saves data about how much data to gather and send to the UI for statistics graphs</p>
+<p><code>interface services_statistics_change {
+    frequency: number;
+    records: number;
+}</code></p>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_statistics_change</strong> referenced in <em>4</em> files.</p>
+<ul>
+<li>\lib\dashboard\sections\statistics_resources.ts</li>
+<li>\lib\transmit\router.ts</li>
+<li>\lib\services\statistics_resources.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_statistics_data">
+<h3>services_statistics_data</h3>
+<p>Details necessary to populate statistics graphs in the UI</p>
+<p><code>interface services_statistics_data {
+    containers: {
+        [key:string]: supplemental_statistics_item;
+    };
+    duration: number;
+    frequency: number;
+    now: number;
+    records: number;
+}</code></p>
+<section>
+<h4>Type Dependencies</h4>
+<p><strong>supplemental_statistics_item</strong> - <em>\lib\typescript\service_supplemental.d.ts</em><code>interface supplemental_statistics_item {
+    cpu: supplemental_statistics_facet;
+    disk_in: supplemental_statistics_facet;
+    disk_out: supplemental_statistics_facet;
+    mem: supplemental_statistics_facet;
+    net_in: supplemental_statistics_facet;
+    net_out: supplemental_statistics_facet;
+    threads: supplemental_statistics_facet;
+}</code></p>
+<p><strong>supplemental_statistics_facet</strong> - <em>\lib\typescript\service_supplemental.d.ts</em><code>interface supplemental_statistics_facet {
+    data: number[];
+    labels: string[];
+}</code></p>
+</section>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_statistics_data</strong> referenced in <em>4</em> files.</p>
+<ul>
+<li>\lib\dashboard\sections\statistics_resources.ts</li>
+<li>\lib\dashboard\message.ts</li>
+<li>\lib\services\statistics_resources.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_status_clock">
+<h3>services_status_clock</h3>
+<p>Provides the server's clock time to the UI</p>
+<p><code>interface services_status_clock {
+    time_local: number;
+    time_zulu: number;
+}</code></p>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_status_clock</strong> referenced in <em>4</em> files.</p>
+<ul>
+<li>\lib\dashboard\utility.ts</li>
+<li>\lib\dashboard\message.ts</li>
+<li>\lib\services\clock.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_status_clock_demo">
+<h3>services_status_clock_demo</h3>
+<p>Provides the server's clock time to the UI</p>
+<p><code>interface services_status_clock_demo {
+    remaining: string;
+}</code></p>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_status_clock_demo</strong> referenced in <em>4</em> files.</p>
+<ul>
+<li>\lib\dashboard\utility.ts</li>
+<li>\lib\dashboard\message.ts</li>
+<li>\lib\services\demo.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_terminal_resize">
+<h3>services_terminal_resize</h3>
+<p>Resizes the shell such that text is formatted properly with invisible control characters</p>
+<p><code>interface services_terminal_resize {
+    cols: number;
+    hash: string;
+    rows: number;
+    section: type_dashboard_features;
+    secure: "open" | "secure";
+}</code></p>
+<section>
+<h4>Type Dependencies</h4>
+<p><strong>type_dashboard_features</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_dashboard_features = type_dashboard_init | type_dashboard_tables;</code></p>
+<p><strong>type_dashboard_tables</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_dashboard_tables = "devices" | "ports-application" | "processes" | "services-os" | "sockets-application-tcp" | "sockets-application-udp" | "sockets-os-tcp" | "sockets-os-udp" | "users";</code></p>
+<p><strong>type_dashboard_init</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_dashboard_init = "application-logs" | "compose-containers" | "disks" | "dns-query" | "file-system" | "hash" | "interfaces" | "message-inspection" | "notes" | "os-machine" | "servers-web" | "services-app" | "statistics-resources" | "terminal" | "test-http" | "test-performance" | "test-websocket" | "udp-socket";</code></p>
+</section>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_terminal_resize</strong> referenced in <em>5</em> files.</p>
+<ul>
+<li>\lib\dashboard\shared_services.ts</li>
+<li>\lib\services\terminal.ts</li>
+<li>\lib\transmit\router.ts</li>
+<li>\lib\services\docker.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_test_browser">
+<h3>services_test_browser</h3>
+<p>Test automation messaging to the browser</p>
+<p><code>interface services_test_browser {
+    index: number;
+    magicString: string;
+    result: test_assert[];
+    store: type_test_primitive;
+    suite_name: string;
+    test: test_item_browser;
+}</code></p>
+<section>
+<h4>Type Dependencies</h4>
+<p><strong>test_item_browser</strong> - <em>\lib\typescript\test.d.ts</em><code>interface test_item_browser {
+    delay?: test_assertion_dom;
+    event_index?: number;
+    interaction: test_browserEvent[];
+    name: string;
+    unit: test_assertion_dom[];
+}</code></p>
+<p><strong>test_assertion_dom</strong> - <em>\lib\typescript\test.d.ts</em><code>interface test_assertion_dom extends test_assertion_base {
+    node: test_browserDOM;
+    target: string[];
+    type: "attribute" | "element" | "property";
+}</code></p>
+<p><strong>test_browserDOM</strong> - <em>\lib\typescript\test.d.ts</em><code>interface test_browserDOM extends Array<type_test_browserDOM> {
+    nodeString?: string;
+}</code></p>
+<p><strong>test_browserEvent</strong> - <em>\lib\typescript\test.d.ts</em><code>interface test_browserEvent {
+    coords?: [number, number];
+    event: type_test_eventName;
+    node: test_browserDOM;
+    value?: string;
+}</code></p>
+<p><strong>type_test_eventName</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_test_eventName = "blur" | "click" | "command" | "contextmenu" | "dblclick" | "focus" | "keydown" | "keyup" | "mousedown" | "mouseenter" | "mouseleave" | "mousemove" | "mouseout" | "mouseover" | "mouseup" | "move" | "refresh" | "resize" | "select" | "setValue" | "touchend" | "touchstart" | "wait";</code></p>
+<p><strong>type_test_primitive</strong> - <em>\lib\typescript\types.d.ts</em><code>type type_test_primitive = bigint | boolean | number | string | null | undefined;</code></p>
+<p><strong>test_assert</strong> - <em>\lib\typescript\test.d.ts</em><code>interface test_assert {
+    assessment: string;
+    error: node_error;
+    location: string;
+    pass: boolean;
+    store: boolean;
+    value: type_test_primitive;
+}</code></p>
+<p><strong>node_error</strong> - <em>\lib\typescript\node.d.ts</em><code>type node_error = NodeJS.ErrnoException;</code></p>
+</section>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_test_browser</strong> referenced in <em>8</em> files.</p>
+<ul>
+<li>\lib\dashboard\test_browser.ts</li>
+<li>\lib\dashboard\message.ts</li>
+<li>\lib\start\html.ts</li>
+<li>\lib\test\summary.ts</li>
+<li>\lib\transmit\router.ts</li>
+<li>\lib\test\runner.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+<li>\lib\typescript\browser.d.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_test_http">
+<h3>services_test_http</h3>
+<p>HTTP test response details and the user's request for such</p>
+<p><code>interface services_test_http {
+    body: string;
+    encryption: boolean;
+    headers: string;
+    stats: {
+        chunks: {
+            chunked: boolean;
+            count: number;
+        };
+        request: {
+            size_body: number;
+            size_header: number;
+        };
+        response: {
+            size_body: number;
+            size_header: number;
+        };
+        time: number;
+    };
+    timeout: number;
+    uri: string;
+}</code></p>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_test_http</strong> referenced in <em>5</em> files.</p>
+<ul>
+<li>\lib\dashboard\message.ts</li>
+<li>\lib\transmit\router.ts</li>
+<li>\lib\dashboard\sections\test_http.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+<li>\lib\services\test_http.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_test_performance_input">
+<h3>services_test_performance_input</h3>
+<p>Indicates instructions for executing a performance experiment</p>
+<p><code>interface services_test_performance_input {
+    body: string;
+    encryption: boolean;
+    frame_body_size: number;
+    location: string;
+    measure: "roundtrip" | "send";
+    port: number;
+    quantity_tests: number;
+    quantity_transmit: number;
+    type: "http" | "websocket";
+}</code></p>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_test_performance_input</strong> referenced in <em>6</em> files.</p>
+<ul>
+<li>\lib\utilities\performance.ts</li>
+<li>\lib\services\test_performance.ts</li>
+<li>\lib\dashboard\sections\test_performance.ts</li>
+<li>\lib\transmit\router.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+<li>\lib\test\performance\index.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_test_performance_output">
+<h3>services_test_performance_output</h3>
+<p>Data resulting from a performance experiment</p>
+<p><code>interface services_test_performance_output {
+    frame_body_size: number;
+    memory: supplemental_test_performance_data;
+    message_size: number;
+    quantity_tests: number;
+    quantity_transmit: number;
+    roundtrip: supplemental_test_performance_data;
+    send: supplemental_test_performance_data;
+    summary: string;
+    time: number;
+    type: "http" | "websocket";
+}</code></p>
+<section>
+<h4>Type Dependencies</h4>
+<p><strong>supplemental_test_performance_data</strong> - <em>\lib\typescript\service_supplemental.d.ts</em><code>interface supplemental_test_performance_data {
+    average: number;
+    max: number;
+    min: number;
+    trials: number[];
+    variance: number;
+}</code></p>
+</section>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_test_performance_output</strong> referenced in <em>7</em> files.</p>
+<ul>
+<li>\lib\dashboard\message.ts</li>
+<li>\lib\utilities\performance.ts</li>
+<li>\lib\services\test_performance.ts</li>
+<li>\lib\dashboard\sections\test_performance.ts</li>
+<li>\lib\transmit\socket_extension.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+<li>\lib\test\performance\index.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_udp_socket">
+<h3>services_udp_socket</h3>
+<p>Sends information about the creation of a UDP socket</p>
+<p><code>interface services_udp_socket {
+    address_destination: string;
+    address_source: string;
+    handler: (message:Buffer) => void;
+    hash: string;
+    multicast_group: string;
+    multicast_interface: string;
+    multicast_membership: string;
+    multicast_source: string;
+    multicast_type: "membership" | "none" | "source";
+    port_destination: number;
+    port_source: number;
+    role: "client" | "server";
+    time: number;
+    type: "ipv4" | "ipv6";
+}</code></p>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_udp_socket</strong> referenced in <em>8</em> files.</p>
+<ul>
+<li>\lib\services\udp_socket.ts</li>
+<li>\lib\dashboard\sections\sockets_application_udp.ts</li>
+<li>\lib\transmit\router.ts</li>
+<li>\lib\transmit\socket_udp.ts</li>
+<li>\lib\typescript\core.d.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+<li>\lib\dashboard\sections\udp_socket.ts</li>
+<li>\lib\typescript\service_supplemental.d.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_udp_status">
+<h3>services_udp_status</h3>
+<p>Notifies the user a UDP socket is created</p>
+<p><code>interface services_udp_status {
+    status: string;
+}</code></p>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_udp_status</strong> referenced in <em>4</em> files.</p>
+<ul>
+<li>\lib\dashboard\message.ts</li>
+<li>\lib\services\udp_socket.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+<li>\lib\dashboard\sections\udp_socket.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_websocket_handshake">
+<h3>services_websocket_handshake</h3>
+<p>Custom crafted message to create a test WebSocket connection</p>
+<p><code>interface services_websocket_handshake {
+    encryption: boolean;
+    message: string[];
+    timeout: number;
+}</code></p>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_websocket_handshake</strong> referenced in <em>4</em> files.</p>
+<ul>
+<li>\lib\dashboard\sections\test_websocket.ts</li>
+<li>\lib\services\websocket.ts</li>
+<li>\lib\transmit\router.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_websocket_message">
+<h3>services_websocket_message</h3>
+<p>Parses the header of a WebSocket test message frame header sufficient to respond to the message on a test socket</p>
+<p><code>interface services_websocket_message {
+    frame: websocket_frame;
+    message: string;
+}</code></p>
+<section>
+<h4>Type Dependencies</h4>
+<p><strong>websocket_frame</strong> - <em>\lib\typescript\transmit.d.ts</em><code>interface websocket_frame {
+    extended: number;
+    fin: boolean;
+    len: number;
+    mask: boolean;
+    maskKey: Buffer;
+    opcode: number;
+    rsv1: boolean;
+    rsv2: boolean;
+    rsv3: boolean;
+    size_buffer: number;
+    size_fragment: number;
+    startByte: number;
+}</code></p>
+</section>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_websocket_message</strong> referenced in <em>5</em> files.</p>
+<ul>
+<li>\lib\dashboard\message.ts</li>
+<li>\lib\dashboard\sections\test_websocket.ts</li>
+<li>\lib\services\websocket.ts</li>
+<li>\lib\transmit\router.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+</ul>
+</section>
+</section>
+<section id="services_websocket_status">
+<h3>services_websocket_status</h3>
+<p>Sends connection establishment details for a test websocket</p>
+<p><code>interface services_websocket_status {
+    connected: boolean;
+    encrypted: boolean;
+    error: node_error | string;
+}</code></p>
+<section>
+<h4>Type Dependencies</h4>
+<p><strong>node_error</strong> - <em>\lib\typescript\node.d.ts</em><code>type node_error = NodeJS.ErrnoException;</code></p>
+</section>
+<section>
+<h4>References</h4>
+<p>Service <strong>services_websocket_status</strong> referenced in <em>4</em> files.</p>
+<ul>
+<li>\lib\dashboard\message.ts</li>
+<li>\lib\dashboard\sections\test_websocket.ts</li>
+<li>\lib\services\websocket.ts</li>
+<li>\lib\typescript\service_registry.d.ts</li>
+</ul>
+</section>
+</section>
+            
+        </section>
+    </main>
+    <footer>
+        <p><span class="copyright">&copy;2027</span>, Licensed <a href="https://github.com/prettydiff/aphorio/blob/main/LICENSE" target="_blank">AGPLv3</a>, <a href="https://github.com/prettydiff/aphorio/" target="_blank">GitHub</a></p>
+    </footer>
+    <script type="module" src="/script.js"></script>
+    <!--script type="module" data-entity="aphorio.sharefile.systems" src="https://traffic.sharefile.systems/script.js"></script-->
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="0811742a-4856-49f5-bebe-11a2863c4509"></script>
+</body></html>

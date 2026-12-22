@@ -1,0 +1,214 @@
+
+<!doctype html>
+<html lang="en">
+    <!-- cspell: words  -->
+<head>
+<meta charset="utf-8"/>
+<title>Aphorio - Documentation, Web Servers</title>
+<meta content="text/html;charset=UTF-8" http-equiv="Content-Type"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="index, follow" name="robots"/>
+<meta content="#fff" name="theme-color"/>
+<meta content="Global" name="distribution"/>
+<meta content="en" http-equiv="Content-Language"/>
+<meta content="blendTrans(Duration=0)" http-equiv="Page-Enter"/>
+<meta content="blendTrans(Duration=0)" http-equiv="Page-Exit"/>
+<meta content="text/css" http-equiv="content-style-type"/>
+<meta content="application/javascript" http-equiv="content-script-type"/>
+<meta content="#bbbbff" name="msapplication-TileColor"/>
+<link rel="stylesheet" href="/styles.css"/>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgo="/>
+</head>
+<body>
+    <span class="cursor"><span class="vertical"></span><span class="horizontal"></span><span class="ball"></span></span>
+    <header class="title">
+        <h1><a href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Aphorio logo" xmlns:c2pa="http://c2pa.org/manifest"><rect width="200" height="200" rx="44" fill="#333"/><g transform="translate(30.0 50) scale(1.0)"><path d="M34 8H62L56 24H28ZM16 42H52L46 58H10ZM22 76H50L44 92H16Z" fill="#f88"/><path d="M72 4H102L138 50L90 96H60L106 50Z" fill="#ca3"/></g><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplNzFiYjc4OS1lYjBlLTQ1YjctYjQzYS04YWExZDQ3OTM2MGUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaMIravWs8asCzWBK0ymwtooAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo4OWJhZjhjYy1iNWJlLTRkMDgtYTI4NC00OGFmZjFhMzJkMDlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoqMrRebEHMGhmlUSW+zI4cwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg0PsVNn3koUsndUTGbPgNrkpBQaXNh4oIbx4435D7gkekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLuHhmH362NQP7DDucOhgXkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYICRZEKf6X61xPZeMbb7GxBAmQuMPHHVDlGd9vf22+QJxZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQGpZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmU3MWJiNzg5LWViMGUtNDViNy1iNDNhLThhYTFkNDc5MzYwZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmJlNmM0MzYyLWEyOWUtNDgzMy05Y2Q4LWEzZjAxOGE2NmYxNXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDQ+xU2feShSyd1RMZs+A2uSkFBpc2HighvHjjfkPuCR6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg+U8pyphWhcDdnYgaO0FMEOkYKdHw8L4z777NE3vKzGGiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggB3BK1hkU+ytB9ztNAgpD5HhRkcyuGgrDMW4Yua2u7/Z0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFSlIYEUA0GZQjgnKPCANmbb7Q3pF0IQvON/9bWca+5bUmsfQ98DYtO4Fl+PHQn/H5J/0lW9cJIFxbxjbRJ/WKc=</c2pa:manifest></metadata></svg><strong>Aphorio</strong></a> <span>v0.1.0</span></h1>
+        <nav>
+            <ul>
+                <li><a href="/documentation/">Documentation</a></li>
+            </ul>
+        </nav>
+        <span class="clear"></span>
+    </header>
+    <main class="documentation">
+        <nav>
+            <section>
+                <h3>Start Up</h3>
+                <a href="installation.html">Installation</a>
+                <a href="shell.html">Shell Commands</a>
+            </section>
+            <section>
+                <h3>Usage</h3>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="compose.html">Docker Compose</a>
+                <a href="server.html">Web Servers</a>
+            </section>
+            <section>
+                <h3>Developers</h3>
+                <a href="architecture.html">Architecture</a>
+                <a href="contributing.html">Contributing</a>
+                <a href="test-automation.html">Test Automation</a>
+            </section>
+            <section>
+                <h3>Informational</h3>
+                <a href="change-log.html">Change Log</a>
+                <a href="dashboard-services.html">Dashboard Services</a>
+                <a href="dependencies.html">Dependencies</a>
+                <a href="faq.html">FAQ</a>
+                <a href="performance.html">Performance</a>
+                <a href="interface.html">TypeScript Interfaces</a>
+            </section>
+        </nav>
+        <section class="content">
+            <h2>Documentation, Web Servers</h2>
+            <section>
+                <h3>Table of Contents</h3>
+                <ol>
+                    <li><a href="#Web-Server-Overview">Web Server Overview</a></li>
+                    <li><a href="#TLS-Certificates">TLS Certificates</a></li>
+                    <li><a href="#Web-Server-Interface">Web Server Interface</a></li>
+                    <li>
+                        <a href="#Proxy">Proxy</a>
+                        <ol>
+                            <li><a href="#WebSocket-and-HTTP-Distinctions">WebSocket-and-HTTP-Distinctions</a></li>
+                            <li><a href="#Proxy-Rule-Definition">Proxy Rule Definition</a></li>
+                            <li><a href="Resource-Wildcards">Resource Wildcards</a></li>
+                            <li><a href="#Proxy-Rule-Precidence">Proxy Rule Precidence</a></li>
+                            <li><a href="#Outgoing-Property-Set">Outgoing Property Set</a></li>
+                        </ol>
+                    </li>
+                </ol>
+            </section>
+            <section>
+                <h3>Web Server Overview</h3>
+                <p>Aphorio Web Servers provide support for HTTP and WebSocket traffic on the same ports. Aphorio also provides equivalent support to insecure and TLS encrypted servers, as denoted by a server's <em>encryption</em> configuration property.</p>
+                <p>Aphorio stores all configuration changes, including web server configurations, to a file named <em>servers.json</em> saved to the application's root directory of the local file system.</p>
+                <p>The intended management interface for Aphorio created web servers is its dashboard which displays in a web browser. In an emergency, however, the servers.json file can be edited directly but requires an Aphorio application restart for direct changes to the servers.json file to materialize.</p>
+            </section>
+            <section id="TLS-Certificates">
+                <h3>TLS Certificates</h3>
+                <p>TLS encryption requires use of certificates. Web browsers, and many other user agents, additionally require trust to a known trusted global certificate authority. When a provided certificate chain does not match a known global certificate authority, such as self-signed certificates, some user agents may block the traffic but most will allow such traffic at the user's behest against their strongest warnings.</p>
+                <p>A certificate chain describes a series of certificates created for a combination of security and convenience for the certificate owner. The most common scenario describes a chain of 3 certificates. The first certificate is self-signed and called a root certificate. This certificate is never transferred or disclosed. The second certificate is an intermediate certificate signed by the root certificate. The intermediate certifcate serves as a certificate authority to validate server certificates. Finally, the third certificate is signed by the intermediate certificate and represents a single server as denoted by identifiers such as IP addresses or domain names.</p>
+                <p>The three model system exists such that if a server's certificate is ever compromised the certificate can be discarded and replaced by a new certificate signed by the same intermediate certificate authority with minimal disruption. Upon discovery of intermediate certificate compromise all certificates issued from this intermediary are deemed compromised as well, but because the root certificate is offline it can still generate new intermediate certificates that can create new server certificates. Intermediate certificate comprose presents momentary disruption to impacted web servers, but without harm to the service and reputation of the certificate authority so long as the root certificate remains secure.</p>
+                <p>Aphorio makes use of this 3 certificate model when creating certificates, but Aphoio is not a globally trusted certificate authority, so its certificates are generally fine for localhost web servers or internal enterprise web servers when trusted by enterprise certificate management systems.</p>
+                <p>Aphorio also provides a 4th certificate for each web server, named as <em>aphorio_&lt;domain_name&gt;</em>, to use for user authentication to the server, such as with mutual TLS. This authentication certificate is created in two formats: <em>crt/key</em> and <em>pfx</em>. Both formats are provided as text from the server details of the Aphorio dashboard. The pfx format is a binary format, so any text representation is a base64 encoding.</p>
+                <p>When creating a new web server Aphorio will automatically create a directory named <em>certs</em> for the given web server containing these files:</p>
+                <ul>
+                    <li><strong>aphorio_&lt;domain_name&gt;.crt</strong> - A certificate for user authentication in 2 file crt/key format.</li>
+                    <li><strong>aphorio_&lt;domain_name&gt;.csr</strong> - A certificate signing request file used by OpenSSL to sign the certificate.</li>
+                    <li><strong>aphorio_&lt;domain_name&gt;.key</strong> - A key file storing the private key paired with the crt file.</li>
+                    <li><strong>aphorio_&lt;domain_name&gt;.pfx</strong> - A certificate for user authentication in single file pfx format.</li>
+                    <li><strong>extensions.cnf</strong> - A custom OpenSSL file required to define X.509 certificate identity extensions.</li>
+                    <li><strong>int.crt</strong> - An intermediate certificate for TLS.</li>
+                    <li><strong>int.csr</strong> - A certificate signing request file used by OpenSSL to sign the certificate.</li>
+                    <li><strong>int.key</strong> - A key file storing the private key paired with the crt file.</li>
+                    <li><strong>int.srl</strong> - A serial number file used by OpenSSL for identity tracking when signing X.509 certificates for use as authorities.</li>
+                    <li><strong>root.crt</strong> - The self-signed root certificate created for the certificate chain. The root certificate does not have a corresponding csr file because it does not request a signature from another certificate.</li>
+                    <li><strong>root.key</strong> - A key file storing the private key paired with the crt file.</li>
+                    <li><strong>root.srl</strong> - A serial number file used by OpenSSL for identity tracking when signing X.509 certificates for use as authorities.</li>
+                    <li><strong>server.crt</strong> - The certificate presented directly to the user agent for TLS handshakes. The server certificate does not have a corresponding srl file because it does not provide any signing capability.</li>
+                    <li><strong>server.csr</strong> - A certificate signing request file used by OpenSSL to sign the certificate.</li>
+                    <li><strong>server.key</strong> - A key file storing the private key paired with the crt file.</li>
+                </ul>
+                <p></p>
+            </section>
+            <section id="Web-Server-Interface">
+                <h3>Web Server Interface</h3>
+                <p>The following interface defines the configuration for executing an Aphorio web server. For help with TypeScript syntax please see the <a href="interface.html">TypeScript Interfaces</a> page.</p>
+                <p><code>interface supplemental_server_config {
+    activate: boolean;
+    block_list?: {
+        host: string[];
+        ip: string[];
+        referrer: string[];
+    };
+    certificate_path?: transmit_tlsCerts;
+    domain_local: string[];
+    encryption: type_encryption;
+    id?: string;
+    message_segmentation: number;
+    mutual_tls: boolean;
+    name: string;
+    ports: core_server_ports;
+    proxy?: supplemental_server_proxy[];
+    redirect_asset?: {
+        [key:string]: store_string;
+    };
+    redirect_domain?: {
+        [key:string]: type_redirect_domain;
+    };
+    upgrade: boolean;
+}</code></p>
+                <dl>
+                    <dt>activate</dt><dd>Determines if a server should automatically come online at time of creation or restart of Aphorio.</dd>
+                    <dt>block_list</dt><dd>Allows specifying criteria for traffic to block. Network sockets of matching traffic will be dropped at the earliest moment, which will result in a network timeout for the requesting party.</dd>
+                    <dt>certificate_path</dt><dd>An optional property that allows setting an absolute file system path for each of the TLS certificates by property name: "ca" for certificate authority, "cert" for server certificate, and "key" for the server certificate's corresponding private key. Although Aphorio dynamically generates certificates for web servers this property provides a means to allow alternate certificates, such as publicly trusted certificates.</dd>
+                    <dt>domain_local</dt><dd>A list of domains authorized for access to the given web server, such as the value of an RFC 2616 host header. Sockets without a matching host header value will be dropped before exchanging further information.</dd>
+                    <dt>encryption</dt><dd>Determines the type(s) of servers to create/activate.  Accepted values are: "both", "open", and "secure" where open refers to an unencrypted server and "secure" refers to a TLS server.</dd>
+                    <dt>id</dt><dd>The internal ID value of the server in SHA3-512 HEX format. This value will be dynamically created by the application for new servers.</dd>
+                    <dt>message_segmentation</dt><dd>This number determines the number of bytes where a large WebSocket message divides into multiple data frames. Larger frame segmentation values result in greater performance for sockets expecting high traffic of large messages, but also increases congestion latency when packets are dropped.</dd>
+                    <dt>mutual_tls</dt><dd>Determines whether the server will ask for an authentication certificate. The application will destroy sockets that fail to authenticate when mutual_tls is enabled.</dd>
+                    <dt>name</dt><dd>A human readable name to describe the given web server.</dd>
+                    <dt>ports</dt><dd>Defines the ports for the given server(s). This property is an object with two child properties: <em>open</em> and <em>secure</em> each of type number. If the value is not a number greater than 0 and less than 65536 a random port will be assigned every time the server starts. A given server will not start in the case of a port conflict.</dd>
+                    <dt>proxy</dt><dd>An optional array of proxy rules. See the section <a href="#Proxy">Proxy</a> for specific details.</dd>
+                    <dt>redirect_asset</dt><dd><strong>Deprecated.</strong> This is an older redirection feature that is no longer documented and may be removed at any time.</dd>
+                    <dt>redirect_domain</dt><dd><strong>Deprecated.</strong> This is an older redirection feature that is no longer documented and may be removed at any time.</dd>
+                    <dt>upgrade</dt><dd>When set to true servers will automatically upgrade sockets from insecure to TLS connections if the given server has a TLS instance active.</dd>
+                </dl>
+            </section>
+            <section id="Proxy">
+                <h3>Proxy</h3>
+                <p>The proxy rule convention is designed for superior flexibility with minimal syntax. Accessibility to data system owners who live in application logic and traffic management but may not be programmers or well versed in the JavaScript/TypeScript languages is the design target.</p>
+                <section id="WebSocket-and-HTTP-Distinctions">
+                    <h4>WebSocket and HTTP Distinctions</h4>
+                    <p>The greatest difference between WebSockets and HTTP traffic is session management. HTTP is considered sessionless, which means each HTTP request is an original message demanding original consideration for all parsing, rules, properties, and traffic management. WebSockets, to the contrary, exist in two distinct phases where the first phase is session establishment and the second phase is message passing.</p>
+                    <p>That distinction accounts for various performance and traffic management differences. Regarding proxies, each HTTP request message is independently evaluated against a server's proxy rule list while a network socket of WebSocket traffic is only evaluated once. As such HTTP retains superior flexibility compared to WebSockets at a dramatic performance cost of several orders of magnitude.</p>
+                </section>
+                <section id="Proxy-Rule-Definition">
+                    <h4>Proxy Rule Definition</h4>
+                    <p>The proxy rules use the following two interface defintitions:</p>
+                    <p><code>interface supplemental_server_proxy {
+    description: string;
+    incoming: supplemental_server_proxy_identity;
+    outgoing: supplemental_server_proxy_identity;
+}
+
+interface supplemental_server_proxy_identity {
+    domain?: string;
+    encryption?: type_encryption;
+    method?: type_http_method;
+    port?: number;
+    resource?: string;
+}</code></p>
+                    <p>In summary a server configuration may feature a list of 0 or more proxy rules where each proxy rule contains 3 properties: <em>description</em>, <em>incoming</em>, and <em>outgoing</em>. The description property is for users to describe and distinguish their plurality of proxy rules apart from each other. The incoming and outgoing properties feature matching internal structures optionally containing any of <em>domain</em>, <em>encryption</em>, <em>method</em>, <em>port</em>, <em>resource</em>.</p>
+                    <p>The <em>incoming</em> property set of a given proxy rule exists only to identify traffic for redirection in competition with other proxy rules provided on the server's proxy rule list. The incoming property rule set makes no determination how the server will modify that traffic. The <em>outgoing</em> property set of a given proxy rule determines how the server will modify such traffic, but not which traffic such rules will apply to.</p>
+                </section>
+                <section id="Resource-Wildcards">
+                    <h4>Resource Wildcards</h4>
+                    <p>The incoming resource property of a given proxy rule may make use of a wildcard value, which is any value that terminates with a forward slash and asterisk (<code class="inline">/*</code>), such as: <code class="inline">/documentation/*</code>. Wildcards allow for partial matches of resource strings, which is necessary to capture a wide variety of traffic against a single more generic rule. Wildcard values match from the very first character of a traffic's resource string and that resource string may not terminate with a forward slash if it otherwise matches exactly.</p>
+                </section>
+                <section id="Proxy-Rule-Precidence">
+                    <h4>Proxy Rule Precidence</h4>
+                    <p>Server configurations feature a flat list of proxy rules.  The one proxy rule set from that list applied to any given traffic will be selected according to best match from among the list of available proxy rules. Determining best match follows this order of criteria:</p>
+                    <ol>
+                        <li>If any provided property value of a given proxy's incoming property set do not match the traffic the proxy rule is removed from consideration.</li>
+                        <li>Most matching data points from the incoming criteria of a given proxy rule. The only properties considered for evaluation of a given proxy's incoming rule set are those provided since they are all optional.</li>
+                        <li>Whether matching resource string is a wildcard or exact match.</li>
+                        <li>If the resource in the incoming property of a proxy rule is a wildcard then whether it has a longer character match compared to other wildcard resource properties of other proxy incoming property values.</li>
+                    </ol>
+                </section>
+                <section id="Outgoing-Property-Set">
+                    <h4>Outgoing Property Set</h4>
+                    <p>Like the incoming rule set all properties of the given rule's outgoing property set are optional. Matching traffic, as identified by matching precidence against the incoming property set, will be modified according to all property values provided in the outgoing rule set. If only a port value is provided in the outgoing properties the corresponding traffic will be redirected to the specified port.</p>
+                    <p>With one exception traffic will be modified exactly according to each outgoing property value provided. If the traffic matched a wildcard resource value from the incoming property set the outgoing resource value will be modified only if there is a provided outgoing resource property and only the matching portion of the resource value will be modified. If the incoming traffic specifies a resource of <code class="inline">/documentation/server/proxy.html</code> and the matching incoming property specifies a wildcard of <code class="inline">/documentation/*</code> and the outgoing resource property specifies <code class="inline">/technology</code> or <code class="inline">/technology/</code> the modified resource becomes <code class="inline">/technology/server/proxy.html</code>.</p>
+                </section>
+            </section>
+        </section>
+    </main>
+    <footer>
+        <p><span class="copyright">&copy;2027</span>, Licensed <a href="https://github.com/prettydiff/aphorio/blob/main/LICENSE" target="_blank">AGPLv3</a>, <a href="https://github.com/prettydiff/aphorio/" target="_blank">GitHub</a></p>
+    </footer>
+    <script type="module" src="/script.js"></script>
+    <!--script type="module" data-entity="aphorio.sharefile.systems" src="https://traffic.sharefile.systems/script.js"></script-->
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="0811742a-4856-49f5-bebe-11a2863c4509"></script>
+</body></html>

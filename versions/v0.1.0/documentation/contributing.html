@@ -1,0 +1,151 @@
+
+<!doctype html>
+<html lang="en">
+    <!-- cspell: words  -->
+<head>
+<meta charset="utf-8"/>
+<title>Aphorio - Documentation, Contributing</title>
+<meta content="text/html;charset=UTF-8" http-equiv="Content-Type"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="index, follow" name="robots"/>
+<meta content="#fff" name="theme-color"/>
+<meta content="Global" name="distribution"/>
+<meta content="en" http-equiv="Content-Language"/>
+<meta content="blendTrans(Duration=0)" http-equiv="Page-Enter"/>
+<meta content="blendTrans(Duration=0)" http-equiv="Page-Exit"/>
+<meta content="text/css" http-equiv="content-style-type"/>
+<meta content="application/javascript" http-equiv="content-script-type"/>
+<meta content="#bbbbff" name="msapplication-TileColor"/>
+<link rel="stylesheet" href="../styles.css"/>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgo="/>
+</head>
+<body>
+    <span class="cursor"><span class="vertical"></span><span class="horizontal"></span><span class="ball"></span></span>
+    <header class="title">
+        <h1><a href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Aphorio logo" xmlns:c2pa="http://c2pa.org/manifest"><rect width="200" height="200" rx="44" fill="#333"/><g transform="translate(30.0 50) scale(1.0)"><path d="M34 8H62L56 24H28ZM16 42H52L46 58H10ZM22 76H50L44 92H16Z" fill="#f88"/><path d="M72 4H102L138 50L90 96H60L106 50Z" fill="#ca3"/></g><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplNzFiYjc4OS1lYjBlLTQ1YjctYjQzYS04YWExZDQ3OTM2MGUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaMIravWs8asCzWBK0ymwtooAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo4OWJhZjhjYy1iNWJlLTRkMDgtYTI4NC00OGFmZjFhMzJkMDlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoqMrRebEHMGhmlUSW+zI4cwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg0PsVNn3koUsndUTGbPgNrkpBQaXNh4oIbx4435D7gkekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLuHhmH362NQP7DDucOhgXkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYICRZEKf6X61xPZeMbb7GxBAmQuMPHHVDlGd9vf22+QJxZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQGpZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmU3MWJiNzg5LWViMGUtNDViNy1iNDNhLThhYTFkNDc5MzYwZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmJlNmM0MzYyLWEyOWUtNDgzMy05Y2Q4LWEzZjAxOGE2NmYxNXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDQ+xU2feShSyd1RMZs+A2uSkFBpc2HighvHjjfkPuCR6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg+U8pyphWhcDdnYgaO0FMEOkYKdHw8L4z777NE3vKzGGiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggB3BK1hkU+ytB9ztNAgpD5HhRkcyuGgrDMW4Yua2u7/Z0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFSlIYEUA0GZQjgnKPCANmbb7Q3pF0IQvON/9bWca+5bUmsfQ98DYtO4Fl+PHQn/H5J/0lW9cJIFxbxjbRJ/WKc=</c2pa:manifest></metadata></svg><strong>Aphorio</strong></a> <span>v0.1.0</span></h1>
+        <nav>
+            <ul>
+                <li><a href="/documentation/">Documentation</a></li>
+            </ul>
+        </nav>
+        <span class="clear"></span>
+    </header>
+    <main class="documentation">
+        <nav>
+            <section>
+                <h3>Start Up</h3>
+                <a href="installation.html">Installation</a>
+                <a href="shell.html">Shell Commands</a>
+            </section>
+            <section>
+                <h3>Usage</h3>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="compose.html">Docker Compose</a>
+                <a href="server.html">Web Servers</a>
+            </section>
+            <section>
+                <h3>Developers</h3>
+                <a href="architecture.html">Architecture</a>
+                <a href="contributing.html">Contributing</a>
+                <a href="test-automation.html">Test Automation</a>
+            </section>
+            <section>
+                <h3>Informational</h3>
+                <a href="change-log.html">Change Log</a>
+                <a href="dashboard-services.html">Dashboard Services</a>
+                <a href="dependencies.html">Dependencies</a>
+                <a href="faq.html">FAQ</a>
+                <a href="performance.html">Performance</a>
+                <a href="interface.html">TypeScript Interfaces</a>
+            </section>
+        </nav>
+        <section class="content">
+            <h2>Documentation, Contributing</h2>
+            <p>Aphorio is an open source application using the <a href="https://git-scm.com/">git</a> version control that will accept pull requests. For a pull request to enter consideration the work must achieve the following conformance criteria.</p>
+            <section>
+                <h3>Table of Contents</h3>
+                <ol>
+                    <li><a href="#Test-Automation">Test Automation</a></li>
+                    <li><a href="#Code-Style">Code Style</a></li>
+                    <li>
+                        <a href="#Code-Validation">Code Validation</a>
+                        <ol>
+                            <li><a href="#TypeScript-Conformance">TypeScript Conformance</a></li>
+                            <li><a href="#ESLint-Conformance">ESLint Conformance</a></li>
+                        </ol>
+                    </li>
+                    <li><a href="#Things-to-Double-Check">Things to Double Check</a></li>
+                    <li><a href="#AI-Policy">AI Policy</a></li>
+                </ol>
+            </section>
+            <section id="Test-Automation">
+                <h3>Test Automation</h3>
+                <p>Passing test automation of all proxy and dashboard tests is required. See the <a href="test-automation.html">test automation</a> page for details and execution steps. It is also necessary to ensure code changes do not harm transmission performance, so perform a performance baseline of a single performance test case for before and after attempting a code change.</p>
+                <p>New features and defect resolutions will require sufficient test additions to ensure converage.</p>
+            </section>
+            <section id="Code-Style">
+                <h3>Code Style</h3>
+                <p>All code is well indented using a single step of 4 spaces for each block of code. Ternary statements are typically indented as well as they can get long on a single line or challenging to read if nested.</p>
+                <p>All variables are assiged as comma separated named to a single <em>let</em> or <em>const</em> key word per block at the top of the block. Functions are also assigned to variables in these variable lists.</p>
+                <p>In addition to being assigned to a variable functions are also named. Function names are import for stack traces, profilers, and some minor execution efficiency for recursive operations. Function names must be unique and follow an underscore separated hierarchy that includes a parent function's name.</p>
+                <p>This application makes use of only do/while loops for code loops as they are less complicated to read than for loops.</p>
+                <p>Most everything else that matters will come up as a complaint from ESLint or TSC validation.</p>
+            </section>
+            <section id="Code-Validation">
+                <h3>Code Validation</h3>
+                <section id="TypeScript-Conformance">
+                    <h4>TypeScript Conformance</h4>
+                    <p>The entire application is written in TypeScript. All variable declarations are declared with types. To execute TypeScript validation use command: <code class="inline">npm run tsc-bun</code> or <code class="inline">npm run tsc-node</code>.</p>
+                    <p>The application's type declarations are stored in the project's <em>lib/typescript</em> directory. These files are described as such:</p>
+                    <ul>
+                        <li><strong>browser.d.ts</strong> - Interface definitions for web browser executing code. Most of the dashboard user interface code is defined in this file.</li>
+                        <li><strong>config.d.ts</strong> - For greater readability no function in this application will accept more than 3 arguments. When more input is required a single object will be used instead. Such objects are described as interfaces here.</li>
+                        <li><strong>code.d.ts</strong> - This file describes universal types and the vars object, which serves as the architectural backbone of the application.</li>
+                        <li><strong>node.d.ts</strong> - This file extracts the Node.js specific API type definitions used by the application and makes them internally available as a single interface without additional references to the @types/node dependency.</li>
+                        <li><strong>os_lists.d.ts</strong> - This file is dedicated storing interfaces for the <em>utilities/os_lists.ts</em> library, which sources a variety of operating system and performance data.</li>
+                        <li><strong>service_registry.d.ts</strong> - This file describes all interfaces for the network transmission of data services consumed by the application's dashboard as executed in web browsers.</li>
+                        <li><strong>servies_supplemental.d.ts</strong> - Additional interface definitions that support the services defined in <em>service_registry.d.ts</em> without directly serving as service definitions.</li>
+                        <li><strong>store.d.ts</strong> - This file provides a common store house for a variety of interfaces that define generic temporarily data storage mechanisms.</li>
+                        <li><strong>test.d.ts</strong> - Interface definitions specifically created to support test automation.</li>
+                        <li><strong>transmit.d.ts</strong> - Interface defintions specific to network protocol definitions and processing of data moving on or off a network interface.</li>
+                        <li><strong>types.d.ts</strong> - Provides type definitions for unions of primitives and commonly used functions.</li>
+                    </ul>
+                </section>
+                <section id="ESLint-Conformance">
+                    <h4>ESLint Conformance</h4>
+                    <p>This application makes use of ESLint to provide validation against code style and accepted best practices as defined by a list of custom defined rules. ESLint is not available by default, however, because it is deemed a potential security risk due to its large number of dependencies. Follow these steps to make use of ESLint in this project:</p>
+                    <ol>
+                        <li>Rename the <em>package.json</em> file to something differnt, such as <em>package.json.old</em>.</li>
+                        <li>Rename the <em>package_dev.json</em> file to <em>package.json</em>.</li>
+                        <li>Execute <code class="inline">npm install</code></li>
+                        <li>Execute either <code class="inline">npm run lint-bun</code> or <code class="inline">npm run lint-node</code> depending upon your runtime preference.</li>
+                        <li>Fix the changes suggested by the ESLint report and rerun the prior step as necessary until there are no more lint violations.</li>
+                        <li>After all lint violations are cleared revert the file names from the first two steps.</li>
+                        <li>To remove the ESLint dependency code and restore two applications unintentionally removed execute these lines: <code>npm install
+git checkout node_modules/file
+git checkout node_modules/@lydell</code></li>
+                    </ol>
+                </section>
+            </section>
+            <section id="Things-to-Double-Check">
+                <h3>Things to Double Check</h3>
+                <ol>
+                    <li>New features and defect resolutions include new tests for coverage.</li>
+                    <li>In addition to the test automation new features and defect resolutions must be manually tested.</li>
+                    <li>Functions are named appropriately. Function names are underscore separated values, where each value is a single work or camel cased. The first segment of the name is the name of the containing directory and each value after is the name of the immediately containing function. Every function name must be unique.</li>
+                    <li>TypeScript definitions are named appropriately. The values defined in the <em>types.d.ts</em> file begin with the word <em>type</em>. TypeScript definitions are also underscore separated values, but unlike with functions the names of types and interfaces are just descriptive.</li>
+                </ol>
+            </section>
+            <section id="AI-Policy">
+                <h3>AI Policy</h3>
+                <p>Use of large language models (LLMs) or other artificial intelligence tools to analyze code or diagnose problems is acceptable. All code, however, must come from the mind of a human contributor. Any pull request primarily written by any software tool will be rejected. A human contributor must be able to defend all design decisions attributed to their submitted code samples and test automation.</p>
+            </section>
+        </section>
+    </main>
+    <footer>
+        <p><span class="copyright">&copy;2027</span>, Licensed <a href="https://github.com/prettydiff/aphorio/blob/main/LICENSE" target="_blank">AGPLv3</a>, <a href="https://github.com/prettydiff/aphorio/" target="_blank">GitHub</a></p>
+    </footer>
+    <script type="module" src="/script.js"></script>
+    <!--script type="module" data-entity="aphorio.sharefile.systems" src="https://traffic.sharefile.systems/script.js"></script-->
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="0811742a-4856-49f5-bebe-11a2863c4509"></script>
+</body></html>
