@@ -112,6 +112,9 @@ td{text-align:right}
 th{background:var(--text_yellow);border-color:var(--background_textarea);color:var(--background_textarea);font-weight:bold;text-align:center}
 
 
+#navigation-button{background:var(--background_textarea);border-color:var(--text_yellow);border-radius:0.5em;border-style:solid;border-width:0.05em;box-shadow:0.1em 0.1em 0.25em var(--background_dark);color:var(--text_yellow);cursor:pointer;display:none;font-size:1.4em;letter-spacing:0.05em;margin:2em 0 1em}
+
+
 .button-demo{background:var(--background_button);border-color:var(--background_dark);border-style:solid;border-width:0.025em;box-shadow:0.05em 0.05em 0.1em var(--background_textarea);color:var(--text_yellow);cursor:pointer;display:block;font-size:2em;margin:0 auto;padding:0.5em;text-shadow:0.05em 0.05em 0.05em #222}
 .documentation{
     margin:4em 0 0;max-width:100%;padding:0;
@@ -160,19 +163,44 @@ th{background:var(--text_yellow);border-color:var(--background_textarea);color:v
 
 
 @media screen and (width < 470px) {
-    hgroup{
-        h2{font-size:4em;margin:1em 0 0.5em}
-        p{font-size:2.5em}
+    #navigation-button{display:block;font-size:1em;margin:5em 0 1em}
+    .documentation{
+        nav{
+            display:none;padding:2em 0.5em 0.5em;width:9em;
+            a{font-size:0.65em;margin:0 0 1.5em}
+            h3{font-size:1.2em}
+            section{margin:1em 0;padding:0.5em}
+        }
+        .content{
+            margin:-2em 0 0;padding:0 1em 2em;
+            section{margin:1em 0;padding:0.5em}
+        }
     }
     .title {
         padding:0 0.5em;
+        a{font-size:1.2em}
+        h1{font-size:1.2em}
         nav{
-            font-size:1.25em;margin:1.3em 1em 0 0;
+            font-size:1.25em;margin:0.75em 1em 0 0;
             li{margin:0 0.25em 0 0;padding:0 0.5em}
             li:last-child{padding:0 0 0 0.5em}
         }
     }
     a{display:inline-block;font-size:0.85em;line-height:1;max-width:28em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    code.inline{display:block}
+    footer{
+        font-size:1.4em;
+        p{margin:0;padding:0.25em 0 0}
+    }
+    h2{font-size:2em}
+    h3{font-size:1.8em}
+    h4{font-size:1.6em}
+    h5{font-size:1.4em}
+    h6{font-size:1.2em}
+    hgroup{
+        h2{font-size:4em;margin:1em 0 0.5em}
+        p{font-size:2.5em}
+    }
     main{font-size:1.6em}
     section{
         code{font-size:0.6em;margin:0 -2em}
