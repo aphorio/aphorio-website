@@ -2,7 +2,8 @@
     const body = document.getElementsByTagName("body")[0],
         copyright = document.getElementsByClassName("copyright")[0],
         version = document.getElementsByTagName("h1")[0].getElementsByTagName("span")[0],
-        year = new Date().getFullYear().toString();
+        year = new Date().getFullYear().toString(),
+        nav_button = document.getElementById("navigation-button");
     if (document.getElementById("index") !== null) {
         const socketCall = function(config) {
                 const socket = function(){
@@ -134,6 +135,21 @@
             status.textContent = "Demo feature is not available to mobile devices.";
             status.style.display = "block";
         }
+    }
+    if (nav_button !== null) {
+        const toggle = function () {
+            const main = document.getElementsByTagName("main")[0],
+                menu = main.getElementsByTagName("nav")[0],
+                content = main.getElementsByClassName("content")[0];
+            if (menu.style.display === "none" || menu.style.display === "") {
+                menu.style.display = "block";
+                content.style.paddingLeft = "11em";
+            } else {
+                menu.style.display = "none";
+                content.style.paddingLeft = "1em";
+            }
+        };
+        nav_button.onclick = toggle;
     }
     copyright.textContent = `\u00a9${year}`;
     version.textContent = "v0.1.0";
