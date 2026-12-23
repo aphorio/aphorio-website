@@ -65,6 +65,7 @@
             <section>
                 <h3>Table of Contents</h3>
                 <ol>
+                    <li><a href="#Directory-Structure">Directory Structure</a></li>
                     <li><a href="#Web-Server-Overview">Web Server Overview</a></li>
                     <li><a href="#TLS-Certificates">TLS Certificates</a></li>
                     <li><a href="#Web-Server-Interface">Web Server Interface</a></li>
@@ -76,6 +77,14 @@
                             <li><a href="Resource-Wildcards">Resource Wildcards</a></li>
                             <li><a href="#Proxy-Rule-Precidence">Proxy Rule Precidence</a></li>
                             <li><a href="#Outgoing-Property-Set">Outgoing Property Set</a></li>
+                            <li>
+                                <a href="#Examples">Examples</a>
+                                <ol>
+                                    <li><a href="#Subdomains">Subdomains</a></li>
+                                    <li><a href="#Forward-All-Traffic-to-a-File">Forward All Traffic to a File</a></li>
+                                    <li><a href="#HTTP-Method-Conversion">HTTP Method Conversion</a></li>
+                                </ol>
+                            </li>
                         </ol>
                     </li>
                 </ol>
@@ -85,6 +94,16 @@
                 <p>Aphorio Web Servers provide support for HTTP and WebSocket traffic on the same ports. Aphorio also provides equivalent support to insecure and TLS encrypted servers, as denoted by a server's <em>encryption</em> configuration property.</p>
                 <p>Aphorio stores all configuration changes, including web server configurations, to a file named <em>servers.json</em> saved to the application's root directory of the local file system.</p>
                 <p>The intended management interface for Aphorio created web servers is its dashboard which displays in a web browser. In an emergency, however, the servers.json file can be edited directly but requires an Aphorio application restart for direct changes to the servers.json file to materialize.</p>
+            </section>
+            <section id="Directory-Structure">
+                <h3>Directory Structure</h3>
+                <p>All web server data exists in a directory named <em>servers</em> under the application's file system location. When the application creates a new webserver a new directory within <em>servers</em> is created with the name of the server's id, a SHA3-512 hash in hexadecimal. Within that given server's directory two child directories are created: <em>certs</em> and <em>assets</em>.</p>
+                <p>All certificate files created by Aphorio for the given server will be written to the <em>certs</em> child directory.</p>
+                <p>The <em>assets</em> child directory serves as the web server's root folder for published content, commonly referred to as a web root.</p>
+                <p>Consider this example of a web server on the file system: <code>/home/user/aphorio/servers/3ce8917c5f13b64ad92e8a375fdc028a2895953347f6e8719069964a05100d86e06d12ecbedb9d5515df85e3408c942e604bb1b689f351220ae5da7321ec259a/
+    assets/
+    certs/</code></p>
+                <p>For security reasons a web server will not traverse a file system above its web root for content to publish via HTTP request. If content from outside the web server's directory scheme should be available for publication the recommended solution is to create a <a href="https://en.wikipedia.org/wiki/Symbolic_link">symbolic link</a> on the machine's local file system.</p>
             </section>
             <section id="TLS-Certificates">
                 <h3>TLS Certificates</h3>
@@ -202,6 +221,64 @@ interface supplemental_server_proxy_identity {
                     <h4>Outgoing Property Set</h4>
                     <p>Like the incoming rule set all properties of the given rule's outgoing property set are optional. Matching traffic, as identified by matching precidence against the incoming property set, will be modified according to all property values provided in the outgoing rule set. If only a port value is provided in the outgoing properties the corresponding traffic will be redirected to the specified port.</p>
                     <p>With one exception traffic will be modified exactly according to each outgoing property value provided. If the traffic matched a wildcard resource value from the incoming property set the outgoing resource value will be modified only if there is a provided outgoing resource property and only the matching portion of the resource value will be modified. If the incoming traffic specifies a resource of <code class="inline">/documentation/server/proxy.html</code> and the matching incoming property specifies a wildcard of <code class="inline">/documentation/*</code> and the outgoing resource property specifies <code class="inline">/technology</code> or <code class="inline">/technology/</code> the modified resource becomes <code class="inline">/technology/server/proxy.html</code>.</p>
+                </section>
+                <section id="Examples">
+                    <h4>Examples</h4>
+                    <section id="Subdomains">
+                        <h5>Subdomains</h5>
+                        <p>Proxies provide the best solution for subdomains, because it allows for the root domain to forward traffic to the subdomain while providing location a different web server with isolated configurations and security.</p>
+                        <p>On the subdomain's web server add the full domain to the server's <em>domain_local</em> property, for example: <code class="inline">aphorio.example.com</code>. Then on the root domain's web server, for example.com, add a new proxy rule: <code>{
+    "description": "Redirect aphorio subdomain locally to different server",
+    "incoming": {
+        "domain": "aphorio.example.com",
+        "resource": "/*"
+    },
+    "outgoing": {
+        "encryption": "secure",
+        "port": 5555,
+        "resource": "/"
+    }
+}</code></p>
+                        <p>The above exmaple assumes the subdomain's web server is running a TLS server on port 5555. All traffic bound for aphorio.example.com on default ports 80/443 first reaches the root domain web server for example.com, which then forwards this traffic to port 5555 on the same machine.</p>
+                    </section>
+                    <section id="Forward-All-Traffic-to-a-File">
+                        <h5>Forward All Traffic to a File</h5>
+                        <p>It could be necessary to forward all traffic bound for a web server or directory to a single dedicated file, such as if the destination is discontinued and needs to alert users of such.</p>
+                        <p><code>{
+    description: "Discontinued server",
+    incoming: {
+        domain: "test.localhost",
+        resource: "/*"
+    },
+    outgoing: {
+        resource: "/discontinued.html"
+    }
+}</code></p>
+                    </section>
+                    <section id="HTTP-Method-Conversion">
+                        <h5>HTTP Method Conversion</h5>
+                        <p>For security or usability reasons it might be convenient to convert all HTTP POST traffic to a given resource to a different method. <code>{
+    description: "Redirect POSTs to GETs",
+    incoming: {
+        method: "post",
+        resource: "/data/*"
+    },
+    outgoing: {
+        method: "get",
+        resource: "/data/"
+    }
+}</code></p>
+                        <p>If any HTTP method should be converted consider this less restrictive examlpe: <code>{
+    description: "Redirect all methods to GETs",
+    incoming: {
+        resource: "/data/*"
+    },
+    outgoing: {
+        method: "get",
+        resource: "/data/"
+    }
+}</code></p>
+                    </section>
                 </section>
             </section>
         </section>
