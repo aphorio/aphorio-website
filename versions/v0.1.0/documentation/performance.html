@@ -641,7 +641,7 @@
                     <section id="General">
                         <h5>General</h5>
                         <ul>
-                            <li>The measurements were computed using a script available at: <a href="https://github.com/prettydiff/aphorio/blob/main/lib/test/performance.ts">https://github.com/prettydiff/aphorio/blob/main/lib/test/performance.ts</a>.</li>
+                            <li>The measurements were computed using a script available at: <a href="https://github.com/aphorio/aphorio/blob/main/lib/test/performance.ts">https://github.com/aphorio/aphorio/blob/main/lib/test/performance.ts</a>.</li>
                             <li>Each presented result, trial, is the average of 10 tests.</li>
                             <li>A single socket was used for each test with measures accounting for socket creation and socket destruction.</li>
                             <li>The network sockets used in these measures connected to and from a server with a loopback IP address so as to measure the application and not network hops beyond the control of a local application.</li>
@@ -670,7 +670,7 @@
                     <h4>Instructions</h4>
                     <ul>
                         <li>In a shell execute either <em>npm run test-performance-node</em> or <em>npm run test-performance-bun</em> from the application's directory to execute this test suite on your own hardware.</li>
-                        <li>The list of test cases are found in the project's <a href="https://github.com/prettydiff/aphorio/tree/main/lib/test/performance/list_performance.ts">https://github.com/prettydiff/aphorio/tree/main/lib/test/performance/list_performance.ts</a> file.  Customize the test list as necessary for your needs.</li>
+                        <li>The list of test cases are found in the project's <a href="https://github.com/aphorio/aphorio/tree/main/lib/test/performance/list_performance.ts">https://github.com/aphorio/aphorio/tree/main/lib/test/performance/list_performance.ts</a> file.  Customize the test list as necessary for your needs.</li>
                         <li>The performance script writes status messaging to the shell's stdout at the completion of each trial. At the completion of the experiment HTML output, exactly like the tabular data, is written to a file at project location <em>/lib/test-dashboard/performance.html</em>.</li>
                     </ul>
                 </section>
@@ -710,14 +710,14 @@ interface services_test_performance_input {
                         <dt>type</dt>
                         <dd>Determines whether HTTP or WebSocket messages are sent.  In the case of WebSockets the frame headers will be dynamically created as a basic function of the application. In the case of HTTP a static HTTP header string is created in the performance utility code and the "body" property of this test object only represents a request payload.</dd>
                     </dl>
-                    <p>If a given trial feels like it could be taking too long to execute I provied a line of code to help.  Look near the bottom of file <a href="https://github.com/prettydiff/aphorio/tree/main/lib/utilities/performance.ts">https://github.com/prettydiff/aphorio/tree/main/lib/utilities/performance.ts</a> and there is a commented console.log statement. Uncomment that line and run the experiment again to see test specific details written to the console immediately prior to each test.</p>
+                    <p>If a given trial feels like it could be taking too long to execute I provied a line of code to help.  Look near the bottom of file <a href="https://github.com/aphorio/aphorio/tree/main/lib/utilities/performance.ts">https://github.com/aphorio/aphorio/tree/main/lib/utilities/performance.ts</a> and there is a commented console.log statement. Uncomment that line and run the experiment again to see test specific details written to the console immediately prior to each test.</p>
                     <p>By default the experiment only executes a single runtime. To execute the experiment for both Node.js and bun with a consolidated report provide the command argument <em>primary</em>, for example: <em>npm run test-performance-node primary</em>.</p>
                 </section>
             </section>
         </section>
     </main>
     <footer>
-        <p><span class="copyright">&copy;2027</span>, Licensed <a href="https://github.com/prettydiff/aphorio/blob/main/LICENSE" target="_blank">AGPLv3</a>, <a href="https://github.com/prettydiff/aphorio/" target="_blank">GitHub</a></p>
+        <p><span class="copyright">&copy;2027</span>, Licensed <a href="https://github.com/aphorio/aphorio/blob/main/LICENSE" target="_blank">AGPLv3</a>, <a href="https://github.com/aphorio/aphorio/" target="_blank">GitHub</a></p>
     </footer>
     <script type="module" src="/script.js"></script>
     <!--script type="module" data-entity="aphorio.sharefile.systems" src="https://traffic.sharefile.systems/script.js"></script-->
