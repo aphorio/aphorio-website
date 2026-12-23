@@ -119,7 +119,7 @@ th{background:var(--text_yellow);border-color:var(--background_textarea);color:v
 .documentation{
     margin:4em 0 0;max-width:100%;padding:0;
     nav{
-        background:var(--background_nav);border-color:var(--black);border-style:none solid none none;border-width:0.1em;bottom:0;box-shadow:0.1em 0 1em var(--background_dark);float:left;padding:6em 1em 1em;position:fixed;top:0;width:14em;
+        background:var(--background_nav);border-color:var(--black);border-style:none solid none none;border-width:0.1em;box-shadow:0.1em 0 1em var(--background_dark);float:left;height:100%;margin:-3.5em 0 0;padding:6em 1em 1em;width:14em;
         a{color:var(--text);display:block;font-weight:bold;margin:0 0 1em}
         h3{font-size:1.8em;margin:0 0 0.5em}
     }
