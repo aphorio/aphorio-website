@@ -1,7 +1,7 @@
 
 <!doctype html>
 <html lang="en">
-    <!-- cspell: words  -->
+    <!-- cspell: words EPROTO, healthcheck, libcap, PGID, prettydiff, PUID -->
 <head>
 <meta charset="utf-8"/>
 <title>Aphorio - Documentation, FAQ</title>
@@ -195,10 +195,8 @@
                 </section>
                 <section>
                     <h4>On regular intervals my container appears to flicker between up and down.  Upon further investigation I found the container issues 3 events: <em>exec-create</em>, <em>exec-start</em>, <em>exec-die</em>.</h4>
-                    <p>This is how containers execute health checks. To stop a service from issuing a health check add the following property to the concerned service in the respective Docker Compose file: <code>
-    healthcheck:
-      disable: true
-                    </code></p>
+                    <p>This is how containers execute health checks. To stop a service from issuing a health check add the following property to the concerned service in the respective Docker Compose file: <code>healthcheck:
+    disable: true</code></p>
                 </section>
                 <section>
                     <h4>Docker isn't working after computer restart.</h4>
@@ -277,5 +275,4 @@
         <p><span class="copyright">&copy;2027</span>, Licensed <a href="https://github.com/aphorio/aphorio/blob/main/LICENSE" target="_blank">AGPLv3</a>, <a href="https://github.com/aphorio/aphorio/" target="_blank">GitHub</a></p>
     </footer>
     <script type="module" src="/script.js"></script>
-    <!--script type="module" data-entity="aphorio.sharefile.systems" src="https://traffic.sharefile.systems/script.js"></script-->
 </body></html>

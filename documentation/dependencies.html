@@ -1,7 +1,7 @@
 
 <!doctype html>
 <html lang="en">
-    <!-- cspell: words  -->
+    <!-- cspell: words jschardet, kurkle, lydell, pacman -->
 <head>
 <meta charset="utf-8"/>
 <title>Aphorio - Documentation, Dependencies</title>
@@ -80,7 +80,7 @@
                     <li><strong>bun</strong> - <a href="https://bun.com/">https://bun.com/</a> - A JavaScript and TypeScript language runtime written in the Rust language. It features near 100% API compatibility with Node.js plus provides additional tools and conventions that many developers find useful. bun also claims to superior performance compared to Node.js.</li>
                     <li><strong>Node.js</strong> - <a href="https://nodejs.org/">https://nodejs.org/</a> - The original JavaScript/TypeScript run time and generally considered the defacto standard for JavaScript execution outside a web browser.</li>
                     <li><strong>git</strong> - <a href="https://git-scm.com/">https://git-scm.com/</a> - To install git on Linux use the package management, for example: <code class="inline">sudo apt install git</code> or <code class="inline">sudo pacman -Sy git</code>. For Windows download the installer from the git website linked below.</li>
-                    <li><strong>Docker and Docker Compose</strong> - <a href="https://www.docker.com/">https://www.docker.com/</a> - This dependency is completely optional for Aphorio. Docker is the most popular application container format.  An application container is a form of execution context isolation similar to virtual machine but without any hardward or operating system emulation. Docker only executes on Linux, but will execute on Windows using WSL or Docker Dashboard.</li>
+                    <li><strong>Docker and Docker Compose</strong> - <a href="https://www.docker.com/">https://www.docker.com/</a> - This dependency is completely optional for Aphorio. Docker is the most popular application container format.  An application container is a form of execution context isolation similar to virtual machine but without any hardware or operating system emulation. Docker only executes on Linux, but will execute on Windows using WSL or Docker Dashboard.</li>
                 </ul>
             </section>
             <section id="Included-Dependencies">
@@ -90,13 +90,13 @@
                     <li><strong>@xterm/xterm</strong> - <a href="https://www.npmjs.com/package/@xterm/xterm/">https://www.npmjs.com/package/@xterm/xterm/</a> - The defacto standard JavaScript implementation for terminal emulation in a web browser. <em>License: MIT</em></li>
                     <li><strong>chart.js</strong> - <a href="https://www.npmjs.com/package/chart.js">https://www.npmjs.com/package/chart.js</a> - An excellent chart and graph utility used in the Dashboard. <em>License: MIT</em></li>
                     <li><strong>@kurkle/color</strong> - <a href="https://www.npmjs.com/package/@kurkle/color/">https://www.npmjs.com/package/@kurkle/color/</a> - A dependency of chart.js. <em>License: MIT</em></li>
-                    <li><strong>File for Windows</strong> - <a href="https://gnuwin32.sourceforge.net/packages/file.htm">https://gnuwin32.sourceforge.net/packages/file.htm</a> - The Linux file utilty adapted for execution on Windows to describe file formats. <em>License: BSD 2, 2 clause</em></li>
+                    <li><strong>File for Windows</strong> - <a href="https://gnuwin32.sourceforge.net/packages/file.htm">https://gnuwin32.sourceforge.net/packages/file.htm</a> - The Linux file utility adapted for execution on Windows to describe file formats. <em>License: BSD 2, 2 clause</em></li>
                     <li><strong>jschardet</strong> - <a href="https://www.npmjs.com/package/jschardet/">https://www.npmjs.com/package/jschardet/</a> - A fallback convention to determine the text encoding format of files. <em>License: GPLv2.1</em></li>
                 </ul>
             </section>
             <section id="Developer-Dependencies">
                 <h3>Developer Dependencies</h3>
-                <p>These dependencies are only required to develope the application's code. Regular users can ignore these. To install @types/node and TypeScript execute these steps:</p>
+                <p>These dependencies are only required to develop the application's code. Regular users can ignore these. To install @types/node and TypeScript execute these steps:</p>
                 <ol>
                     <li><code class="inline">npm install</code></li>
                     <li><code class="inline">git checkout node_modules/file</code></li>
@@ -114,5 +114,4 @@
         <p><span class="copyright">&copy;2027</span>, Licensed <a href="https://github.com/aphorio/aphorio/blob/main/LICENSE" target="_blank">AGPLv3</a>, <a href="https://github.com/aphorio/aphorio/" target="_blank">GitHub</a></p>
     </footer>
     <script type="module" src="/script.js"></script>
-    <!--script type="module" data-entity="aphorio.sharefile.systems" src="https://traffic.sharefile.systems/script.js"></script-->
 </body></html>

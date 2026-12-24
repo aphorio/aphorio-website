@@ -75,7 +75,7 @@
                             <li><a href="#WebSocket-and-HTTP-Distinctions">WebSocket-and-HTTP-Distinctions</a></li>
                             <li><a href="#Proxy-Rule-Definition">Proxy Rule Definition</a></li>
                             <li><a href="Resource-Wildcards">Resource Wildcards</a></li>
-                            <li><a href="#Proxy-Rule-Precidence">Proxy Rule Precidence</a></li>
+                            <li><a href="#Proxy-Rule-Precidence">Proxy Rule Precedence</a></li>
                             <li><a href="#Outgoing-Property-Set">Outgoing Property Set</a></li>
                             <li>
                                 <a href="#Examples">Examples</a>
@@ -108,9 +108,9 @@
             <section id="TLS-Certificates">
                 <h3>TLS Certificates</h3>
                 <p>TLS encryption requires use of certificates. Web browsers, and many other user agents, additionally require trust to a known trusted global certificate authority. When a provided certificate chain does not match a known global certificate authority, such as self-signed certificates, some user agents may block the traffic but most will allow such traffic at the user's behest against their strongest warnings.</p>
-                <p>A certificate chain describes a series of certificates created for a combination of security and convenience for the certificate owner. The most common scenario describes a chain of 3 certificates. The first certificate is self-signed and called a root certificate. This certificate is never transferred or disclosed. The second certificate is an intermediate certificate signed by the root certificate. The intermediate certifcate serves as a certificate authority to validate server certificates. Finally, the third certificate is signed by the intermediate certificate and represents a single server as denoted by identifiers such as IP addresses or domain names.</p>
-                <p>The three model system exists such that if a server's certificate is ever compromised the certificate can be discarded and replaced by a new certificate signed by the same intermediate certificate authority with minimal disruption. Upon discovery of intermediate certificate compromise all certificates issued from this intermediary are deemed compromised as well, but because the root certificate is offline it can still generate new intermediate certificates that can create new server certificates. Intermediate certificate comprose presents momentary disruption to impacted web servers, but without harm to the service and reputation of the certificate authority so long as the root certificate remains secure.</p>
-                <p>Aphorio makes use of this 3 certificate model when creating certificates, but Aphoio is not a globally trusted certificate authority, so its certificates are generally fine for localhost web servers or internal enterprise web servers when trusted by enterprise certificate management systems.</p>
+                <p>A certificate chain describes a series of certificates created for a combination of security and convenience for the certificate owner. The most common scenario describes a chain of 3 certificates. The first certificate is self-signed and called a root certificate. This certificate is never transferred or disclosed. The second certificate is an intermediate certificate signed by the root certificate. The intermediate certificate serves as a certificate authority to validate server certificates. Finally, the third certificate is signed by the intermediate certificate and represents a single server as denoted by identifiers such as IP addresses or domain names.</p>
+                <p>The three model system exists such that if a server's certificate is ever compromised the certificate can be discarded and replaced by a new certificate signed by the same intermediate certificate authority with minimal disruption. Upon discovery of intermediate certificate compromise all certificates issued from this intermediary are deemed compromised as well, but because the root certificate is offline it can still generate new intermediate certificates that can create new server certificates. Intermediate certificate compose presents momentary disruption to impacted web servers, but without harm to the service and reputation of the certificate authority so long as the root certificate remains secure.</p>
+                <p>Aphorio makes use of this 3 certificate model when creating certificates, but Aphorio is not a globally trusted certificate authority, so its certificates are generally fine for localhost web servers or internal enterprise web servers when trusted by enterprise certificate management systems.</p>
                 <p>Aphorio also provides a 4th certificate for each web server, named as <em>aphorio_&lt;domain_name&gt;</em>, to use for user authentication to the server, such as with mutual TLS. This authentication certificate is created in two formats: <em>crt/key</em> and <em>pfx</em>. Both formats are provided as text from the server details of the Aphorio dashboard. The pfx format is a binary format, so any text representation is a base64 encoding.</p>
                 <p>When creating a new web server Aphorio will automatically create a directory named <em>certs</em> for the given web server containing these files:</p>
                 <ul>
@@ -181,12 +181,12 @@
                 <p>The proxy rule convention is designed for superior flexibility with minimal syntax. Accessibility to data system owners who live in application logic and traffic management but may not be programmers or well versed in the JavaScript/TypeScript languages is the design target.</p>
                 <section id="WebSocket-and-HTTP-Distinctions">
                     <h4>WebSocket and HTTP Distinctions</h4>
-                    <p>The greatest difference between WebSockets and HTTP traffic is session management. HTTP is considered sessionless, which means each HTTP request is an original message demanding original consideration for all parsing, rules, properties, and traffic management. WebSockets, to the contrary, exist in two distinct phases where the first phase is session establishment and the second phase is message passing.</p>
+                    <p>The greatest difference between WebSockets and HTTP traffic is session management. HTTP is considered session-less, which means each HTTP request is an original message demanding original consideration for all parsing, rules, properties, and traffic management. WebSockets, to the contrary, exist in two distinct phases where the first phase is session establishment and the second phase is message passing.</p>
                     <p>That distinction accounts for various performance and traffic management differences. Regarding proxies, each HTTP request message is independently evaluated against a server's proxy rule list while a network socket of WebSocket traffic is only evaluated once. As such HTTP retains superior flexibility compared to WebSockets at a dramatic performance cost of several orders of magnitude.</p>
                 </section>
                 <section id="Proxy-Rule-Definition">
                     <h4>Proxy Rule Definition</h4>
-                    <p>The proxy rules use the following two interface defintitions:</p>
+                    <p>The proxy rules use the following two interface definitions:</p>
                     <p><code>interface supplemental_server_proxy {
     description: string;
     incoming: supplemental_server_proxy_identity;
@@ -208,7 +208,7 @@ interface supplemental_server_proxy_identity {
                     <p>The incoming resource property of a given proxy rule may make use of a wildcard value, which is any value that terminates with a forward slash and asterisk (<code class="inline">/*</code>), such as: <code class="inline">/documentation/*</code>. Wildcards allow for partial matches of resource strings, which is necessary to capture a wide variety of traffic against a single more generic rule. Wildcard values match from the very first character of a traffic's resource string and that resource string may not terminate with a forward slash if it otherwise matches exactly.</p>
                 </section>
                 <section id="Proxy-Rule-Precidence">
-                    <h4>Proxy Rule Precidence</h4>
+                    <h4>Proxy Rule Precedence</h4>
                     <p>Server configurations feature a flat list of proxy rules.  The one proxy rule set from that list applied to any given traffic will be selected according to best match from among the list of available proxy rules. Determining best match follows this order of criteria:</p>
                     <ol>
                         <li>If any provided property value of a given proxy's incoming property set do not match the traffic the proxy rule is removed from consideration.</li>
@@ -219,7 +219,7 @@ interface supplemental_server_proxy_identity {
                 </section>
                 <section id="Outgoing-Property-Set">
                     <h4>Outgoing Property Set</h4>
-                    <p>Like the incoming rule set all properties of the given rule's outgoing property set are optional. Matching traffic, as identified by matching precidence against the incoming property set, will be modified according to all property values provided in the outgoing rule set. If only a port value is provided in the outgoing properties the corresponding traffic will be redirected to the specified port.</p>
+                    <p>Like the incoming rule set all properties of the given rule's outgoing property set are optional. Matching traffic, as identified by matching precedence against the incoming property set, will be modified according to all property values provided in the outgoing rule set. If only a port value is provided in the outgoing properties the corresponding traffic will be redirected to the specified port.</p>
                     <p>With one exception traffic will be modified exactly according to each outgoing property value provided. If the traffic matched a wildcard resource value from the incoming property set the outgoing resource value will be modified only if there is a provided outgoing resource property and only the matching portion of the resource value will be modified. If the incoming traffic specifies a resource of <code class="inline">/documentation/server/proxy.html</code> and the matching incoming property specifies a wildcard of <code class="inline">/documentation/*</code> and the outgoing resource property specifies <code class="inline">/technology</code> or <code class="inline">/technology/</code> the modified resource becomes <code class="inline">/technology/server/proxy.html</code>.</p>
                 </section>
                 <section id="Examples">
@@ -239,7 +239,7 @@ interface supplemental_server_proxy_identity {
         "resource": "/"
     }
 }</code></p>
-                        <p>The above exmaple assumes the subdomain's web server is running a TLS server on port 5555. All traffic bound for aphorio.example.com on default ports 80/443 first reaches the root domain web server for example.com, which then forwards this traffic to port 5555 on the same machine.</p>
+                        <p>The above example assumes the subdomain's web server is running a TLS server on port 5555. All traffic bound for aphorio.example.com on default ports 80/443 first reaches the root domain web server for example.com, which then forwards this traffic to port 5555 on the same machine.</p>
                     </section>
                     <section id="Forward-All-Traffic-to-a-File">
                         <h5>Forward All Traffic to a File</h5>
@@ -268,7 +268,7 @@ interface supplemental_server_proxy_identity {
         resource: "/data/"
     }
 }</code></p>
-                        <p>If any HTTP method should be converted consider this less restrictive examlpe: <code>{
+                        <p>If any HTTP method should be converted consider this less restrictive example: <code>{
     description: "Redirect all methods to GETs",
     incoming: {
         resource: "/data/*"
@@ -287,5 +287,4 @@ interface supplemental_server_proxy_identity {
         <p><span class="copyright">&copy;2027</span>, Licensed <a href="https://github.com/aphorio/aphorio/blob/main/LICENSE" target="_blank">AGPLv3</a>, <a href="https://github.com/aphorio/aphorio/" target="_blank">GitHub</a></p>
     </footer>
     <script type="module" src="/script.js"></script>
-    <!--script type="module" data-entity="aphorio.sharefile.systems" src="https://traffic.sharefile.systems/script.js"></script-->
 </body></html>

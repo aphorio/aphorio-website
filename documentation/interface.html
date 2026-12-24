@@ -63,7 +63,7 @@
             <button id="navigation-button">Display Navigation</button>
             <h2>Documentation, TypeScript Interfaces</h2>
             <p>Interfaces in the TypeScript language serve to define named instances of complex data types, such as objects with specific properties or arrays of specified values. Here is the official definition of <a href="https://www.typescriptlang.org/docs/handbook/interfaces.html">interfaces from the TypeScript Handbook</a>. This page merely serves as a crash course to ease understanding of code samples presented elsewhere in the documentation.</p>
-            <p>Interfaces of static properties mapped to langauge primitives should be simple enough for any technical user to understand. To ease understanding of reading and writing data type definitions that are either multi-dimensional or call other interfaces an advanced knowledge of programming data structures is highly recommended.</p>
+            <p>Interfaces of static properties mapped to language primitives should be simple enough for any technical user to understand. To ease understanding of reading and writing data type definitions that are either multi-dimensional or call other interfaces an advanced knowledge of programming data structures is highly recommended.</p>
             <section>
                 <h3>Table of Contents</h3>
                 <ol>
@@ -79,7 +79,7 @@
             <section id="Purpose-and-Function">
                 <h3>Purpose and Function</h3>
                 <p>Interfaces provide a means of validation for complex data types used in application code. When objects mapped to a named interface miss required properties or contain unspecified properties a TypeScript supported editor will alert of code errors.</p>
-                <p>Aphorio strives to identify all variables in code and functions against a data type. The project's ESLint rules mandate explicit use of type definitions. These explicit type definitions ease refactoring when major areas of the application code must reoganization to eliminate redundant logic or extended feature support.</p>
+                <p>Aphorio strives to identify all variables in code and functions against a data type. The project's ESLint rules mandate explicit use of type definitions. These explicit type definitions ease refactoring when major areas of the application code must reorganization to eliminate redundant logic or extended feature support.</p>
             </section>
             <section id="Syntax">
                 <h3>Syntax</h3>
@@ -106,7 +106,7 @@
                 <h3>Functions</h3>
                 <p>Functions types are defined as a list of three items: a parenthesis set, a right facing big arrow, and a type name, for example: <code class="inline">interface example { action: () => number }</code>. In this code sample a property named <em>action</em> must be assigned a function as a value and that function takes no arguments and returns a number.</p>
                 <p>In many cases functions exist only for code reuse (portability), event handling, or separation of logic. In these cases these functions likely return <em>undefined</em>, or possibly <em>null</em>, as its value. To represent these non-values use the keyword <em>void</em> when declaring the function as a type, for example: <code class="inline">interface example { action: () => void }</code>.</p>
-                <p>To specify inputs to the function, commonly called arguments or parameters, simply declare such as a commas separated list of key/value pairs within the parenthesis, for exmaple: <code>interface exmaple {
+                <p>To specify inputs to the function, commonly called arguments or parameters, simply declare such as a commas separated list of key/value pairs within the parenthesis, for example: <code>interface example {
     action: (event:Event, id:string) => void;
 }</code>
                 The code will expect to receive a function that matches the interface example, such that it must receive a first argument of type Event and a second argument of type string and must not return any value except undefined or null. Strangely, the instance function may use any name for its input arguments regardless of the names defined on the interface so long as the data types match.</p>
@@ -115,7 +115,7 @@
             <section id="Extension">
                 <h3>Extension</h3>
                 <p>Extension allows use of one interface definition as a starting point for a second interface of additional definitions. As an example the code defines this interface: <code class="inline">interface core_bun_terminal extends Bun.Terminal { kill?: () => void; }</code>. This code creates a new interface named <em>core_bun_terminal</em> which is identical to an existing interface named <em>Bun.Terminal</em> and adds a new property name.</p>
-                <p>Interface extensions can become extremely complicated and support langauge generics. The Aphorio tries its best to avoid unnecessary complexity and cleverness.</p>
+                <p>Interface extensions can become extremely complicated and support language generics. The Aphorio tries its best to avoid unnecessary complexity and cleverness.</p>
             </section>
             <section id="Objects-and-Arrays">
                 <h3>Objects and Arrays</h3>
@@ -136,5 +136,4 @@
         <p><span class="copyright">&copy;2027</span>, Licensed <a href="https://github.com/aphorio/aphorio/blob/main/LICENSE" target="_blank">AGPLv3</a>, <a href="https://github.com/aphorio/aphorio/" target="_blank">GitHub</a></p>
     </footer>
     <script type="module" src="/script.js"></script>
-    <!--script type="module" data-entity="aphorio.sharefile.systems" src="https://traffic.sharefile.systems/script.js"></script-->
 </body></html>

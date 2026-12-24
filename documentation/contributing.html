@@ -1,7 +1,7 @@
 
 <!doctype html>
 <html lang="en">
-    <!-- cspell: words  -->
+    <!-- cspell: words lydell -->
 <head>
 <meta charset="utf-8"/>
 <title>Aphorio - Documentation, Contributing</title>
@@ -82,12 +82,12 @@
             <section id="Test-Automation">
                 <h3>Test Automation</h3>
                 <p>Passing test automation of all proxy and dashboard tests is required. See the <a href="test-automation.html">test automation</a> page for details and execution steps. It is also necessary to ensure code changes do not harm transmission performance, so perform a performance baseline of a single performance test case for before and after attempting a code change.</p>
-                <p>New features and defect resolutions will require sufficient test additions to ensure converage.</p>
+                <p>New features and defect resolutions will require sufficient test additions to ensure coverage.</p>
             </section>
             <section id="Code-Style">
                 <h3>Code Style</h3>
                 <p>All code is well indented using a single step of 4 spaces for each block of code. Ternary statements are typically indented as well as they can get long on a single line or challenging to read if nested.</p>
-                <p>All variables are assiged as comma separated named to a single <em>let</em> or <em>const</em> key word per block at the top of the block. Functions are also assigned to variables in these variable lists.</p>
+                <p>All variables are assigned as comma separated named to a single <em>let</em> or <em>const</em> key word per block at the top of the block. Functions are also assigned to variables in these variable lists.</p>
                 <p>In addition to being assigned to a variable functions are also named. Function names are import for stack traces, profilers, and some minor execution efficiency for recursive operations. Function names must be unique and follow an underscore separated hierarchy that includes a parent function's name.</p>
                 <p>This application makes use of only do/while loops for code loops as they are less complicated to read than for loops.</p>
                 <p>Most everything else that matters will come up as a complaint from ESLint or TSC validation.</p>
@@ -105,10 +105,10 @@
                         <li><strong>node.d.ts</strong> - This file extracts the Node.js specific API type definitions used by the application and makes them internally available as a single interface without additional references to the @types/node dependency.</li>
                         <li><strong>os_lists.d.ts</strong> - This file is dedicated storing interfaces for the <em>utilities/os_lists.ts</em> library, which sources a variety of operating system and performance data.</li>
                         <li><strong>service_registry.d.ts</strong> - This file describes all interfaces for the network transmission of data services consumed by the application's dashboard as executed in web browsers.</li>
-                        <li><strong>servies_supplemental.d.ts</strong> - Additional interface definitions that support the services defined in <em>service_registry.d.ts</em> without directly serving as service definitions.</li>
+                        <li><strong>service_supplemental.d.ts</strong> - Additional interface definitions that support the services defined in <em>service_registry.d.ts</em> without directly serving as service definitions.</li>
                         <li><strong>store.d.ts</strong> - This file provides a common store house for a variety of interfaces that define generic temporarily data storage mechanisms.</li>
                         <li><strong>test.d.ts</strong> - Interface definitions specifically created to support test automation.</li>
-                        <li><strong>transmit.d.ts</strong> - Interface defintions specific to network protocol definitions and processing of data moving on or off a network interface.</li>
+                        <li><strong>transmit.d.ts</strong> - Interface definitions specific to network protocol definitions and processing of data moving on or off a network interface.</li>
                         <li><strong>types.d.ts</strong> - Provides type definitions for unions of primitives and commonly used functions.</li>
                     </ul>
                 </section>
@@ -116,7 +116,7 @@
                     <h4>ESLint Conformance</h4>
                     <p>This application makes use of ESLint to provide validation against code style and accepted best practices as defined by a list of custom defined rules. ESLint is not available by default, however, because it is deemed a potential security risk due to its large number of dependencies. Follow these steps to make use of ESLint in this project:</p>
                     <ol>
-                        <li>Rename the <em>package.json</em> file to something differnt, such as <em>package.json.old</em>.</li>
+                        <li>Rename the <em>package.json</em> file to something different, such as <em>package.json.old</em>.</li>
                         <li>Rename the <em>package_dev.json</em> file to <em>package.json</em>.</li>
                         <li>Execute <code class="inline">npm install</code></li>
                         <li>Execute either <code class="inline">npm run lint-bun</code> or <code class="inline">npm run lint-node</code> depending upon your runtime preference.</li>
@@ -147,5 +147,4 @@ git checkout node_modules/@lydell</code></li>
         <p><span class="copyright">&copy;2027</span>, Licensed <a href="https://github.com/aphorio/aphorio/blob/main/LICENSE" target="_blank">AGPLv3</a>, <a href="https://github.com/aphorio/aphorio/" target="_blank">GitHub</a></p>
     </footer>
     <script type="module" src="/script.js"></script>
-    <!--script type="module" data-entity="aphorio.sharefile.systems" src="https://traffic.sharefile.systems/script.js"></script-->
 </body></html>

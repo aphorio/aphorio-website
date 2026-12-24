@@ -4,13 +4,14 @@
         version = document.getElementsByTagName("h1")[0].getElementsByTagName("span")[0],
         year = new Date().getFullYear().toString(),
         nav_button = document.getElementById("navigation-button"),
-        doc_height = function () {
+        doc_height = function doc_height() {
             const main = document.getElementsByTagName("main")[0];
             if (main !== undefined && main.getAttribute("class") === "documentation") {
                 const size = (main.clientWidth < 400)
                     ? 12
                     : 14;
                 main.style.height = `${(main.clientHeight / size) - (size / 10)}em`;
+                main.style.minHeight = `${(window.innerHeight / size) - ((size * 7) / 10)}em`;
             }
         };
     if (document.getElementById("index") !== null) {
@@ -162,6 +163,7 @@
         nav_button.onclick = toggle;
     }
     doc_height();
+    body.onresize = doc_height;
     copyright.textContent = `\u00a9${year}`;
     version.textContent = "v0.1.0";
 }());

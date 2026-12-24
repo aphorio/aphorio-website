@@ -119,7 +119,7 @@
                 <ul>
                     <li><strong>browser</strong> - (absolute file system path) For mode <em>test-dashboard</em> it will execute the web browser at the provided absolute file system path, example: <code class="inline">bun lib/index.ts mode:test-dashboard browser:"C:\Program Files\Mozilla Firefox\firefox.exe"</code></li>
                     <li><strong>delay-interface</strong> - (integer) For mode <em>test-dashboard</em> some tests may feature a test unit property named <em>delay</em> that will halt test progression until it evaluates to true by retrying this test unit every 50 milliseconds for up to 250 times. This property allows specifying a custom number of retries for the delay properties.</li>
-                    <li><strong>delay-time</strong> - (integer) Similar to the <em>delay-interface</em> option but modies the time intervals between retries opposed to the total number of retries. This value is milliseconds.</li>
+                    <li><strong>delay-time</strong> - (integer) Similar to the <em>delay-interface</em> option but modifies the time intervals between retries opposed to the total number of retries. This value is milliseconds.</li>
                     <li><strong>list</strong> - (file name) - Allows execution of test automation against a single test file. Only the file name should be specified, for example: <code class="inline">bun lib/index.ts mode:test-dashboard list:"list_local_browser_http.ts"</code></li>
                     <li><strong>no-exit</strong> - Prevents the <em>test-dashboard</em> mode from closing the application at the conclusion of testing, which is helpful to continuing troubleshooting test criteria.</li>
                     <li><strong>primary</strong> - In mode <em>test-performance</em> let's the application know to execute tests for both Node.js and bun run times and that the current execution state is the primary expected to be followed by a secondary execution context for the other run time.</li>
@@ -134,5 +134,4 @@
         <p><span class="copyright">&copy;2027</span>, Licensed <a href="https://github.com/aphorio/aphorio/blob/main/LICENSE" target="_blank">AGPLv3</a>, <a href="https://github.com/aphorio/aphorio/" target="_blank">GitHub</a></p>
     </footer>
     <script type="module" src="/script.js"></script>
-    <!--script type="module" data-entity="aphorio.sharefile.systems" src="https://traffic.sharefile.systems/script.js"></script-->
 </body></html>

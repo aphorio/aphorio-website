@@ -74,7 +74,7 @@
             </section>
             <section id="Overview">
                 <h3>Overview</h3>
-                <p>Aphorio's dashboard serves as the primary interface for interacting and modifying the application's settings, configurations, and servers. The dashboard is a single page application that displays in a web browser from a dedicatd web server. When Aphorio executes for the first time a web server dedicated to the dashboard will be created. If such web server is ever deleted it will be recreated the next time Aphorio starts up.</p>
+                <p>Aphorio's dashboard serves as the primary interface for interacting and modifying the application's settings, configurations, and servers. The dashboard is a single page application that displays in a web browser from a dedicated web server. When Aphorio executes for the first time a web server dedicated to the dashboard will be created. If such web server is ever deleted it will be recreated the next time Aphorio starts up.</p>
             </section>
             <section id="Features">
                 <h3>Features</h3>
@@ -129,7 +129,7 @@
                     <li>
                         Network Tests
                         <ul>
-                            <li><strong>HTTP Test</strong> - Provides a means to test HTTP requets from the server's location. All HTTP samples are raw, which means headers and body in plain text.</li>
+                            <li><strong>HTTP Test</strong> - Provides a means to test HTTP requests from the server's location. All HTTP samples are raw, which means headers and body in plain text.</li>
                             <li><strong>WebSocket Test</strong> - Provides a means to test WebSocket connectivity from the server's location with a custom frame header.</li>
                             <li><strong>Performance Test</strong> - Provides a user interface for conducting connectivity performance experiments. The corresponding data service makes use of the same utility library in use for the performance test automation.</li>
                         </ul>
@@ -138,21 +138,21 @@
                         Informational
                         <ul>
                             <li><strong>Application Logs</strong> - Provides network transmission details traversing Aphorio web servers and server status changes. For equivalent information from Docker containers use the <em>Message Inspection</em> feature. These logs display in real time.</li>
-                            <li><strong>App Services</strong> - Dynamically generated content documenting and describing all TypeScript interfaces defining network services in use by the dashboard as well as other refernced TypeScript interfaces.</li>
+                            <li><strong>App Services</strong> - Dynamically generated content documenting and describing all TypeScript interfaces defining network services in use by the dashboard as well as other referenced TypeScript interfaces.</li>
                         </ul>
                     </li>
                 </ul>
             </section>
             <section id="Feature-Management">
                 <h3>Feature Management</h3>
-                <p>The feature content sections avialable on the dashboard are available à la carte. Aphorio provides a file named <em>features.json</em> at its application root directory. Setting any content feature to a value of <strong>false</strong> will suppress any display of such feature(s) on the dashboard and halt execute of all corresponding network services.</p>
+                <p>The feature content sections available on the dashboard are available à la carte. Aphorio provides a file named <em>features.json</em> at its application root directory. Setting any content feature to a value of <strong>false</strong> will suppress any display of such feature(s) on the dashboard and halt execute of all corresponding network services.</p>
             </section>
             <section id="Dashboard-Code-Architecture">
                 <h3>Dashboard Code Architecture</h3>
                 <p>The dashboard is essentially just a single large object, which is fully demonstrated in the dashboard code file at <a href="https://github.com/aphorio/aphorio/blob/main/lib/dashboard/dashboard.ts">https://github.com/aphorio/aphorio/blob/main/lib/dashboard/dashboard.ts</a>. This dashboard object contains these root properties:</p>
                 <ul>
                     <li><strong>execute</strong> - An initialization function that starts up the dashboard in a web browser, loads any saved state, and opens a WebSocket connection to the Aphorio dashboard web server.</li>
-                    <li><strong>global</strong> - A small object storing data relavent to the rest of the application, such as the state object, Aphorio application data payload, and active feature section.</li>
+                    <li><strong>global</strong> - A small object storing data relevant to the rest of the application, such as the state object, Aphorio application data payload, and active feature section.</li>
                     <li><strong>message</strong> - This object stores functions to send and receive data. It contains another function to initialize the feature sections upon receipt of the Aphorio application data.</li>
                     <li><strong>sections</strong> - All functionality specific to each feature section is stored here by feature name. This feature sections in the code only populate as allowed by the feature management described above.</li>
                     <li><strong>shared_services</strong> - There exists a great deal of shared functionality between the Web Servers and Docker Compose sections. Those shared functions are stored here.</li>
@@ -171,5 +171,4 @@
         <p><span class="copyright">&copy;2027</span>, Licensed <a href="https://github.com/aphorio/aphorio/blob/main/LICENSE" target="_blank">AGPLv3</a>, <a href="https://github.com/aphorio/aphorio/" target="_blank">GitHub</a></p>
     </footer>
     <script type="module" src="/script.js"></script>
-    <!--script type="module" data-entity="aphorio.sharefile.systems" src="https://traffic.sharefile.systems/script.js"></script-->
 </body></html>
