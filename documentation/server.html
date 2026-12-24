@@ -87,6 +87,7 @@
                             </li>
                         </ol>
                     </li>
+                    <li><a href="#Notes-on-domain-local-Property">Notes on domain-local Property</a></li>
                 </ol>
             </section>
             <section>
@@ -280,6 +281,11 @@ interface supplemental_server_proxy_identity {
 }</code></p>
                     </section>
                 </section>
+            </section>
+            <section id="Notes-on-domain-local-Property">
+                <h3>Notes on domain-local Property</h3>
+                <p>All supported origin domains must exist in a web server's domain-local list, which includes subdomains and domains of proxied destinations. If a connecting socket provides a host value not in the server's domain-local list the socket the application will drop the socket. Dropped sockets appear as network timeouts on direct connections, but as an error on cloud service providers such as Cloudflare.</p>
+                <p>If a server runs a domain name <code class="inline">example.com</code> then it is also a good idea to include the domain <code class="inline">www.example.com</code> in the domain-local list as well to support legacy domain resolution conventions. If the server at <code class="inline">example.com</code> forwards traffic to a server with domain <code class="inline">funny-clowns.com</code> then it also a good idea to add both <code class="inline">funny-clowns.com</code> and <code class="inline">www.funny-clowns.com</code> to the domain-local list for the server at <em>example.com</em>.</p>
             </section>
         </section>
     </main>
