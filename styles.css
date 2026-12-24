@@ -127,7 +127,7 @@ th{background:var(--text_yellow);border-color:var(--background_textarea);color:v
 }
 .demo-status{
     display:none;font-style:italic;text-align:center;
-    a{display:block}
+    span{display:block}
     time{color:var(--text_yellow);font-weight:bold}
 }
 .performance-model{
